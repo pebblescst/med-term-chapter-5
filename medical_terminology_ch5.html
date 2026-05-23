@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Terminology — Chapter 5</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:    #1565C0; --blue-lt:  #E3F2FD; --blue-dk:  #0D2B5E;
+    --teal:    #0D7377; --teal-lt:  #CCFBF1; --teal-dk:  #042F2E;
+    --amber:   #B45309; --amber-lt: #FEF3C7; --amber-dk: #412400;
+    --coral:   #C2410C; --coral-lt: #FFEDD5; --coral-dk: #431407;
+    --green:   #166534; --green-lt: #DCFCE7; --green-dk: #052E16;
+    --violet:  #5B21B6; --violet-lt:#EDE9FE; --violet-dk:#2E1065;
+    --slate:   #334155; --slate-lt: #F1F5F9; --slate-dk: #0F172A;
+    --gray-50: #F8FAFC; --gray-100:#E2E8F0; --gray-200:#CBD5E1;
+    --gray-400:#94A3B8; --gray-600:#4B5563; --gray-700:#374151; --black:#0F172A;
+    --font:'DM Sans',sans-serif; --mono:'DM Mono',monospace; --radius:10px; --radius-sm:6px;
+  }
+  body { font-family:var(--font); background:var(--gray-50); color:var(--black); min-height:100vh; }
+  .module { max-width:860px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+
+  .module-header { background:#fff; border:1px solid var(--gray-100); border-radius:var(--radius); padding:1.75rem 2rem; margin-bottom:1.5rem; display:flex; gap:1.5rem; align-items:flex-start; }
+  .header-icon { width:52px; height:52px; border-radius:var(--radius-sm); background:var(--blue-lt); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .header-icon svg { width:28px; height:28px; stroke:var(--blue); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .header-text h1 { font-size:20px; font-weight:600; color:var(--black); }
+  .header-text p  { font-size:13px; color:var(--gray-400); margin-top:3px; }
+  .progress-wrap { margin-top:14px; display:flex; align-items:center; gap:10px; }
+  .progress-bg { flex:1; height:5px; background:var(--gray-100); border-radius:3px; overflow:hidden; }
+  .progress-fill { height:100%; background:var(--blue); border-radius:3px; transition:width 0.5s; width:0%; }
+  .progress-label { font-size:12px; color:var(--gray-400); white-space:nowrap; min-width:40px; text-align:right; }
+
+  .nav-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .tab { padding:7px 16px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; transition:all 0.15s; }
+  .tab:hover { border-color:var(--blue); color:var(--blue); }
+  .tab.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+
+  .section { display:none; }
+  .section.active { display:block; animation:fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  .card { background:#fff; border:1px solid var(--gray-100); border-radius:var(--radius); padding:1.25rem 1.5rem; margin-bottom:1rem; }
+  .card-title { font-size:14px; font-weight:600; display:flex; align-items:center; gap:7px; margin-bottom:12px; }
+  .card-title svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+  @media(max-width:620px){ .two-col,.three-col{grid-template-columns:1fr} }
+
+  .badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; }
+  .badge-blue   { background:var(--blue-lt);  color:var(--blue-dk); }
+  .badge-teal   { background:var(--teal-lt);  color:var(--teal-dk); }
+  .badge-amber  { background:var(--amber-lt); color:var(--amber-dk); }
+  .badge-coral  { background:var(--coral-lt); color:var(--coral-dk); }
+  .badge-green  { background:var(--green-lt); color:var(--green-dk); }
+  .badge-violet { background:var(--violet-lt);color:var(--violet-dk); }
+  .badge-slate  { background:var(--slate-lt); color:var(--slate-dk); }
+
+  .chip { display:inline-block; font-family:var(--mono); font-size:12px; padding:1px 7px; border-radius:4px; background:var(--gray-100); color:var(--black); border:1px solid var(--gray-200); }
+  .tip-box { border-radius:var(--radius-sm); padding:10px 14px; font-size:13px; line-height:1.6; margin-top:10px; }
+  .tip-box.blue  { background:var(--blue-lt);  color:var(--blue-dk);  border-left:3px solid var(--blue); }
+  .tip-box.teal  { background:var(--teal-lt);  color:var(--teal-dk);  border-left:3px solid var(--teal); }
+  .tip-box.amber { background:var(--amber-lt); color:var(--amber-dk); border-left:3px solid var(--amber); }
+  .tip-box.coral { background:var(--coral-lt); color:var(--coral-dk); border-left:3px solid var(--coral); }
+
+  .vs-item { border:1px solid var(--gray-100); border-radius:var(--radius-sm); padding:10px 12px; }
+  .vs-head { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; }
+  .vs-body { font-size:13px; color:var(--gray-600); line-height:1.5; }
+
+  /* GI TRACT PATH */
+  .gi-path { display:flex; flex-direction:column; gap:0; }
+  .gi-step { display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-100); }
+  .gi-step:last-child { border-bottom:none; }
+  .gi-num { width:28px; height:28px; border-radius:50%; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+  .gi-name { font-size:13.5px; font-weight:600; color:var(--black); }
+  .gi-cf   { font-family:var(--mono); font-size:11px; color:var(--blue); background:var(--blue-lt); padding:1px 5px; border-radius:3px; margin-left:5px; }
+  .gi-desc { font-size:12.5px; color:var(--gray-600); margin-top:2px; line-height:1.4; }
+
+  /* PATHOLOGY */
+  .path-item { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-100); }
+  .path-item:last-child { border-bottom:none; padding-bottom:0; }
+  .path-item:first-child { padding-top:0; }
+  .path-name { font-size:13.5px; font-weight:600; color:var(--black); }
+  .path-def  { font-size:12.5px; color:var(--gray-600); margin-top:2px; line-height:1.4; }
+
+  /* VOCAB TABLES */
+  .sub-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem; }
+  .sub-tab { padding:5px 13px; font-size:12px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; transition:all 0.15s; }
+  .sub-tab:hover { border-color:var(--blue); color:var(--blue); }
+  .sub-tab.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .vocab-panel { display:none; }
+  .vocab-panel.active { display:block; }
+  .vocab-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .vocab-table th { text-align:left; padding:8px 10px; color:var(--gray-400); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid var(--gray-200); }
+  .vocab-table td { padding:8px 10px; border-bottom:1px solid var(--gray-100); color:var(--black); vertical-align:top; }
+  .vocab-table tr:last-child td { border-bottom:none; }
+  .vocab-table tr:hover td { background:var(--gray-50); }
+  .vocab-table code { font-family:var(--mono); font-size:12px; color:var(--blue-dk); background:var(--blue-lt); padding:1px 6px; border-radius:3px; }
+
+  /* FLASHCARDS */
+  .fc-nav { display:flex; align-items:center; gap:12px; margin-bottom:1rem; }
+  .fc-counter { font-size:13px; color:var(--gray-400); flex:1; text-align:center; }
+  .fc-btn { width:36px; height:36px; border:1px solid var(--gray-200); border-radius:50%; background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--gray-600); font-size:16px; transition:all 0.15s; }
+  .fc-btn:hover { border-color:var(--blue); color:var(--blue); }
+  .flip-wrap { perspective:1000px; height:160px; cursor:pointer; user-select:none; }
+  .flip-inner { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.4,0,.2,1); }
+  .flip-inner.flipped { transform:rotateY(180deg); }
+  .flip-front,.flip-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; text-align:center; border:1px solid var(--gray-200); }
+  .flip-front { background:#fff; }
+  .flip-back  { background:var(--blue-lt); border-color:#90CAF9; transform:rotateY(180deg); }
+  .flip-term { font-size:24px; font-weight:600; color:var(--black); font-family:var(--mono); }
+  .flip-hint { font-size:11px; color:var(--gray-400); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em; }
+  .flip-def  { font-size:17px; font-weight:600; color:var(--blue-dk); }
+  .flip-ex   { font-size:12px; color:var(--blue); margin-top:6px; font-family:var(--mono); }
+  .fc-shuffle { padding:6px 14px; font-size:12px; font-family:var(--font); border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; margin-left:auto; display:block; margin-bottom:10px; transition:all 0.15s; }
+  .fc-shuffle:hover { border-color:var(--blue); color:var(--blue); }
+
+  /* QUIZ */
+  .quiz-progress { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .q-dot { width:10px; height:10px; border-radius:50%; background:var(--gray-200); transition:background 0.2s; }
+  .q-dot.pass { background:var(--teal); }
+  .q-dot.fail { background:#E24B4A; }
+  .quiz-q-text { font-size:16px; font-weight:600; color:var(--black); margin-bottom:1rem; line-height:1.5; }
+  .quiz-opts { display:flex; flex-direction:column; gap:8px; margin-bottom:1rem; }
+  .q-opt { padding:11px 16px; border:1px solid var(--gray-200); border-radius:var(--radius-sm); background:#fff; color:var(--black); font-size:14px; font-family:var(--font); cursor:pointer; text-align:left; transition:all 0.15s; }
+  .q-opt:hover:not(:disabled) { border-color:var(--blue); background:var(--blue-lt); }
+  .q-opt.correct { background:var(--teal-lt); border-color:var(--teal); color:var(--teal-dk); font-weight:500; }
+  .q-opt.wrong   { background:#FCEBEB; border-color:#E24B4A; color:#501313; }
+  .q-feedback { font-size:13px; padding:9px 14px; border-radius:var(--radius-sm); margin-bottom:1rem; }
+  .q-feedback.correct { background:var(--teal-lt); color:var(--teal-dk); }
+  .q-feedback.wrong   { background:#FCEBEB; color:#501313; }
+  .quiz-next-btn { padding:9px 20px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--black); cursor:pointer; }
+  .score-wrap { text-align:center; padding:2rem 0 1rem; }
+  .score-big { font-size:52px; font-weight:700; line-height:1; }
+  .score-big.great { color:var(--teal); }
+  .score-big.ok    { color:var(--amber); }
+  .score-big.retry { color:#E24B4A; }
+  .score-msg { font-size:15px; color:var(--gray-600); margin-top:8px; margin-bottom:1.5rem; }
+  .retry-btn { padding:10px 24px; font-size:14px; font-family:var(--font); font-weight:500; border:1px solid var(--blue); border-radius:100px; background:var(--blue-lt); color:var(--blue-dk); cursor:pointer; transition:all 0.15s; }
+  .retry-btn:hover { background:var(--blue); color:#fff; }
+</style>
+</head>
+<body>
+<div class="module">
+
+  <!-- HEADER -->
+  <div class="module-header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V8l-5-5H9z"/><path d="M9 3v5h11M12 12v6m-3-3h6"/></svg>
+    </div>
+    <div style="flex:1">
+      <div class="header-text">
+        <h1>Medical Terminology — Chapter 5</h1>
+        <p>Gastrointestinal System &nbsp;·&nbsp; 7 sections &nbsp;·&nbsp; 24 flashcards &nbsp;·&nbsp; 12-question quiz</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bg"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="progress-label" id="prog-label">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-row" role="tablist">
+    <button class="tab active" onclick="showSection('overview',this)">Overview</button>
+    <button class="tab" onclick="showSection('gi-tract',this)">GI tract</button>
+    <button class="tab" onclick="showSection('accessory',this)">Accessory organs</button>
+    <button class="tab" onclick="showSection('pathology',this)">Pathology</button>
+    <button class="tab" onclick="showSection('procedures',this)">Procedures</button>
+    <button class="tab" onclick="showSection('vocab',this)">Vocabulary</button>
+    <button class="tab" onclick="showSection('flashcards',this)">Flashcards</button>
+    <button class="tab" onclick="showSection('quiz',this)">Quiz</button>
+  </div>
+
+  <!-- ===== OVERVIEW ===== -->
+  <div class="section active" id="sec-overview">
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h6"/></svg>
+        Functions of the GI System
+      </div>
+      <div class="three-col">
+        <div class="vs-item"><div class="vs-head" style="color:var(--blue)">Ingestion</div><div class="vs-body">Taking food into the mouth (oral cavity)</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--teal)">Digestion</div><div class="vs-body">Mechanical (mastication, peristalsis) and chemical breakdown of food</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--amber)">Absorption</div><div class="vs-body">Nutrients absorbed into bloodstream, mainly in the small intestine</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--coral)">Elimination</div><div class="vs-body">Removal of solid waste (defecation) through the anus</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--green)">Deglutition</div><div class="vs-body">Swallowing; moves food from mouth to esophagus</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--violet)">Peristalsis</div><div class="vs-body">Wave-like muscular contractions propelling food through the alimentary canal</div></div>
+      </div>
+      <div class="tip-box blue" style="margin-top:1rem"><strong>Alimentary canal</strong> = the continuous tube from mouth → anus; also called the GI tract. Specialty: <strong>Gastroenterology</strong> · Specialist: <strong>Gastroenterologist</strong></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">Key Processes</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.9">
+          <strong style="color:var(--black)">Mastication</strong> — chewing; mechanical breakdown of food<br>
+          <strong style="color:var(--black)">Deglutition</strong> — swallowing; oral → pharynx → esophagus<br>
+          <strong style="color:var(--black)">Digestion</strong> — chemical + mechanical breakdown<br>
+          <strong style="color:var(--black)">Peristalsis</strong> — wave-like propulsion through GI tract<br>
+          <strong style="color:var(--black)">Defecation</strong> — elimination of solid waste via anus
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--amber)">GI Tract at a Glance</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="badge badge-blue">Oral cavity (or/o)</span>
+          <span class="badge badge-teal">Esophagus (esophag/o)</span>
+          <span class="badge badge-amber">Stomach (gastr/o)</span>
+          <span class="badge badge-coral">Small intestine (enter/o)</span>
+          <span class="badge badge-green">Large intestine (col/o)</span>
+          <span class="badge badge-violet">Rectum (proct/o)</span>
+          <span class="badge badge-slate">Anus</span>
+          <span class="badge badge-blue">Liver (hepat/o)</span>
+          <span class="badge badge-teal">Gallbladder (cholecyst/o)</span>
+          <span class="badge badge-amber">Pancreas (pancreat/o)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GI TRACT ===== -->
+  <div class="section" id="sec-gi-tract">
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        The Alimentary Canal — Mouth to Anus
+      </div>
+      <div class="gi-path">
+        <div class="gi-step">
+          <div class="gi-num" style="background:var(--blue-lt);color:var(--blue-dk)">1</div>
+          <div><div class="gi-name">Oral Cavity (Mouth)<span class="gi-cf">or/o</span></div><div class="gi-desc">Ingestion and mastication (chewing). Contains teeth (dent/i, odont/o), tongue, and salivary glands. Deglutition (swallowing) begins here.</div></div>
+        </div>
+        <div class="gi-step">
+          <div class="gi-num" style="background:var(--teal-lt);color:var(--teal-dk)">2</div>
+          <div><div class="gi-name">Pharynx &amp; Esophagus<span class="gi-cf">esophag/o</span></div><div class="gi-desc">Pharynx routes food to esophagus. Esophagus transports food to stomach via peristalsis. The lower esophageal sphincter (LES) prevents reflux.</div></div>
+        </div>
+        <div class="gi-step">
+          <div class="gi-num" style="background:var(--amber-lt);color:var(--amber-dk)">3</div>
+          <div><div class="gi-name">Stomach<span class="gi-cf">gastr/o</span></div><div class="gi-desc">Stores and churns food; secretes gastric acid (HCl) and enzymes. The pylorus (pylor/o) is the distal outlet; pyloric sphincter controls passage to the small intestine.</div></div>
+        </div>
+        <div class="gi-step">
+          <div class="gi-num" style="background:var(--coral-lt);color:var(--coral-dk)">4</div>
+          <div><div class="gi-name">Small Intestine<span class="gi-cf">enter/o</span></div><div class="gi-desc">Primary site of digestion and absorption. Three segments: <strong>duodenum</strong> (duoden/o) — receives bile and pancreatic enzymes; <strong>jejunum</strong> (jejun/o); <strong>ileum</strong> (ile/o) — connects to large intestine.</div></div>
+        </div>
+        <div class="gi-step">
+          <div class="gi-num" style="background:var(--green-lt);color:var(--green-dk)">5</div>
+          <div><div class="gi-name">Large Intestine<span class="gi-cf">col/o, colon/o</span></div><div class="gi-desc">Absorbs water and electrolytes; forms and stores feces. Segments: cecum (cec/o) → ascending → transverse → descending → sigmoid colon (sigmoid/o) → rectum (proct/o, rect/o). Appendix (append/o, appendic/o) attaches to cecum.</div></div>
+        </div>
+        <div class="gi-step">
+          <div class="gi-num" style="background:var(--violet-lt);color:var(--violet-dk)">6</div>
+          <div><div class="gi-name">Rectum &amp; Anus<span class="gi-cf">proct/o, rect/o</span></div><div class="gi-desc">Rectum stores feces until defecation. Anus is the terminal opening; the anal sphincter controls elimination.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">Oral Cavity Structures</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="chip">Teeth (dent/i, odont/o)</span>
+          <span class="chip">Tongue (lingu/o, gloss/o)</span>
+          <span class="chip">Gingiva (gingiv/o) — gums</span>
+          <span class="chip">Palate (palat/o)</span>
+          <span class="chip">Salivary glands (sialaden/o)</span>
+          <span class="chip">Uvula (uvul/o)</span>
+        </div>
+        <div class="tip-box teal"><strong>Periodontal</strong> (peri- + odont/o + -al) = pertaining to around the tooth</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--amber)">Large Intestine Segments</div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:2.0">
+          <strong style="color:var(--black)">Cecum (cec/o)</strong> — first segment; appendix attached<br>
+          <strong style="color:var(--black)">Ascending colon</strong> — right side, upward<br>
+          <strong style="color:var(--black)">Transverse colon</strong> — crosses abdomen<br>
+          <strong style="color:var(--black)">Descending colon</strong> — left side, downward<br>
+          <strong style="color:var(--black)">Sigmoid colon (sigmoid/o)</strong> — S-shaped; leads to rectum<br>
+          <strong style="color:var(--black)">Rectum → Anus</strong> — defecation
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACCESSORY ORGANS ===== -->
+  <div class="section" id="sec-accessory">
+    <div class="three-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--amber)">
+          <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 015 5c0 5-5 11-5 11S7 12 7 7a5 5 0 015-5z"/></svg>
+          Liver<span style="font-family:var(--mono);font-size:11px;color:var(--amber);margin-left:6px">hepat/o</span>
+        </div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.8">
+          Largest internal organ. Located in RUQ.<br><br>
+          <strong style="color:var(--black)">Functions:</strong><br>
+          • Produces bile (stored in gallbladder)<br>
+          • Metabolizes fats, proteins, carbohydrates<br>
+          • Detoxifies blood<br>
+          • Stores glucose as glycogen<br>
+          • Produces clotting factors
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18"/></svg>
+          Gallbladder<span style="font-family:var(--mono);font-size:11px;color:var(--teal);margin-left:6px">cholecyst/o</span>
+        </div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.8">
+          Pear-shaped sac beneath the liver.<br><br>
+          <strong style="color:var(--black)">Function:</strong><br>
+          • Stores and concentrates <strong>bile</strong> produced by the liver<br>
+          • Releases bile into the duodenum when fat is present via the common bile duct<br><br>
+          <em style="font-size:12px;color:var(--gray-400)">chole- = bile · cyst/o = bladder/sac</em>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--blue)">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          Pancreas<span style="font-family:var(--mono);font-size:11px;color:var(--blue);margin-left:6px">pancreat/o</span>
+        </div>
+        <div style="font-size:13px;color:var(--gray-600);line-height:1.8">
+          Located behind the stomach.<br><br>
+          <strong style="color:var(--black)">Exocrine:</strong> secretes digestive enzymes into duodenum (amylase, lipase, protease)<br><br>
+          <strong style="color:var(--black)">Endocrine:</strong> secretes insulin and glucagon (from islets of Langerhans) into blood
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--coral)">Bile Pathway — Liver to Duodenum</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px">
+        <div style="background:var(--amber-lt);border:1px solid var(--amber);border-radius:var(--radius-sm);padding:8px 14px;font-weight:600;color:var(--amber-dk)">Liver<br><small style="font-weight:400;font-family:var(--mono)">hepat/o</small></div>
+        <div style="color:var(--gray-400);font-size:18px">→</div>
+        <div style="background:var(--teal-lt);border:1px solid var(--teal);border-radius:var(--radius-sm);padding:8px 14px;font-weight:600;color:var(--teal-dk)">Gallbladder<br><small style="font-weight:400;font-family:var(--mono)">cholecyst/o</small></div>
+        <div style="color:var(--gray-400);font-size:18px">→</div>
+        <div style="background:var(--blue-lt);border:1px solid var(--blue);border-radius:var(--radius-sm);padding:8px 14px;font-weight:600;color:var(--blue-dk)">Common bile duct<br><small style="font-weight:400;font-family:var(--mono)">choledoch/o</small></div>
+        <div style="color:var(--gray-400);font-size:18px">→</div>
+        <div style="background:var(--coral-lt);border:1px solid var(--coral);border-radius:var(--radius-sm);padding:8px 14px;font-weight:600;color:var(--coral-dk)">Duodenum<br><small style="font-weight:400;font-family:var(--mono)">duoden/o</small></div>
+      </div>
+      <div class="tip-box amber"><strong>chole-</strong> = bile &nbsp;·&nbsp; <strong>cholecyst/o</strong> = gallbladder &nbsp;·&nbsp; <strong>choledoch/o</strong> = common bile duct &nbsp;·&nbsp; <strong>cholelith/o</strong> = gallstone</div>
+    </div>
+  </div>
+
+  <!-- ===== PATHOLOGY ===== -->
+  <div class="section" id="sec-pathology">
+    <div class="sub-tabs" id="path-tabs">
+      <button class="sub-tab active" onclick="showPath('upper',this)">Upper GI</button>
+      <button class="sub-tab" onclick="showPath('lower',this)">Lower GI</button>
+      <button class="sub-tab" onclick="showPath('liver',this)">Liver, GB &amp; Pancreas</button>
+      <button class="sub-tab" onclick="showPath('bleeding',this)">GI bleeding</button>
+      <button class="sub-tab" onclick="showPath('oral',this)">Oral &amp; other</button>
+    </div>
+    <div class="card">
+      <div class="vocab-panel active" id="pt-upper">
+        <div class="path-item"><div><div class="path-name">GERD — Gastroesophageal Reflux Disease</div><div class="path-def">Backflow of stomach acid into esophagus through the lower esophageal sphincter (LES); heartburn; esophagitis. <em>gastr/o + esophag/o + -eal + re- (back) + -flux</em></div></div></div>
+        <div class="path-item"><div><div class="path-name">Esophageal atresia</div><div class="path-def">Congenital — esophagus fails to connect to stomach; ends in a blind pouch. <em>esophag/o + a- (without) + -tresia (opening)</em></div></div></div>
+        <div class="path-item"><div><div class="path-name">Dysphagia</div><div class="path-def">Difficulty swallowing. <em>dys- (difficult) + -phagia (swallowing)</em></div></div></div>
+        <div class="path-item"><div><div class="path-name">Dyspepsia</div><div class="path-def">Indigestion; discomfort in upper abdomen after eating. <em>dys- (difficult) + -pepsia (digestion)</em></div></div></div>
+        <div class="path-item"><div><div class="path-name">Gastroenteritis</div><div class="path-def">Inflammation of the stomach and small intestine; "stomach flu." <em>gastr/o + enter/o + -itis</em></div></div></div>
+        <div class="path-item"><div><div class="path-name">Pyloric stenosis</div><div class="path-def">Narrowing (-stenosis) of the pylorus (pylor/o); obstructs stomach emptying; projectile vomiting in infants</div></div></div>
+        <div class="path-item"><div><div class="path-name">Peptic ulcer disease (PUD)</div><div class="path-def">Erosion of mucosal lining in stomach or duodenum; caused by H. pylori or NSAIDs; epigastric pain</div></div></div>
+        <div class="path-item"><div><div class="path-name">Inguinal hernia</div><div class="path-def">Protrusion of intestine through inguinal canal (groin area). <em>herni/o</em> = hernia</div></div></div>
+      </div>
+      <div class="vocab-panel" id="pt-lower">
+        <div class="path-item"><div><div class="path-name">Appendicitis</div><div class="path-def">Inflammation of the appendix (append/o, appendic/o + -itis); RLQ pain; McBurney's point tenderness; surgical emergency</div></div></div>
+        <div class="path-item"><div><div class="path-name">Diverticulosis / Diverticulitis</div><div class="path-def">Diverticulosis: pouches (diverticula) in the colon wall — asymptomatic. Diverticulitis: inflamed/infected diverticula; LLQ pain, fever</div></div></div>
+        <div class="path-item"><div><div class="path-name">Colitis / IBD</div><div class="path-def">Inflammation of the colon (col/o + -itis). Includes Crohn disease (any GI segment) and ulcerative colitis (colon only)</div></div></div>
+        <div class="path-item"><div><div class="path-name">Ileus</div><div class="path-def">Obstruction or paralysis of the intestine; absence of bowel sounds; distension; may require surgery</div></div></div>
+        <div class="path-item"><div><div class="path-name">Polyp</div><div class="path-def">Abnormal growth projecting from mucosal surface; commonly in colon; can become malignant — removed by colonoscopy</div></div></div>
+        <div class="path-item"><div><div class="path-name">Hemorrhoid</div><div class="path-def">Enlarged varicose veins in rectum/anus (proct/o); internal or external; pain, bleeding (hematochezia)</div></div></div>
+        <div class="path-item"><div><div class="path-name">Diarrhea</div><div class="path-def">Frequent loose/watery stools; many causes. <em>dia- (through) + -rrhea (flow)</em></div></div></div>
+        <div class="path-item"><div><div class="path-name">Colorectal carcinoma</div><div class="path-def">Most common GI malignancy; starts in colon/rectum mucosa; detected by colonoscopy; polyps are precursors</div></div></div>
+      </div>
+      <div class="vocab-panel" id="pt-liver">
+        <div class="path-item"><div><div class="path-name">Hepatitis</div><div class="path-def">Inflammation of the liver (hepat/o + -itis); types A, B, C, D, E; causes jaundice, elevated liver enzymes</div></div></div>
+        <div class="path-item"><div><div class="path-name">Cirrhosis</div><div class="path-def">Chronic liver scarring (fibrosis) replacing normal tissue; end-stage liver disease; often from alcohol or hepatitis C</div></div></div>
+        <div class="path-item"><div><div class="path-name">Cholecystitis</div><div class="path-def">Inflammation of the gallbladder (cholecyst/o + -itis); usually from gallstones (cholelithiasis)</div></div></div>
+        <div class="path-item"><div><div class="path-name">Cholelithiasis</div><div class="path-def">Gallstones (chole- = bile + lith/o = stone + -iasis); RUQ pain, especially after fatty meals</div></div></div>
+        <div class="path-item"><div><div class="path-name">Pancreatitis</div><div class="path-def">Inflammation of the pancreas (pancreat/o + -itis); epigastric pain radiating to back; can be acute or chronic</div></div></div>
+        <div class="path-item"><div><div class="path-name">Jaundice (icterus)</div><div class="path-def">Yellow discoloration of skin and sclera due to elevated bilirubin; indicates liver, gallbladder, or hemolytic pathology</div></div></div>
+      </div>
+      <div class="vocab-panel" id="pt-bleeding">
+        <div class="path-item"><div><div class="path-name">Hematemesis</div><div class="path-def">Vomiting of blood (hemat/o + -emesis = vomiting); indicates UPPER GI bleed; bright red or "coffee grounds"</div></div></div>
+        <div class="path-item"><div><div class="path-name">Hematochezia</div><div class="path-def">Passage of fresh, bright-red blood per rectum (hemat/o + -chezia); usually LOWER GI bleed; e.g. hemorrhoids, colorectal cancer</div></div></div>
+        <div class="path-item"><div><div class="path-name">Melena</div><div class="path-def">Black, tarry stools from digested blood; indicates UPPER GI bleed (swallowed blood digested → black color)</div></div></div>
+        <div class="path-item"><div><div class="path-name">Pyorrhea</div><div class="path-def">Discharge of pus (py/o = pus + -rrhea = flow); in GI context: gum disease with pus discharge</div></div></div>
+        <div class="tip-box blue"><strong>GI bleeding localization:</strong><br>Upper GI bleed (above ligament of Treitz) → <strong>hematemesis</strong> (vomiting blood) or <strong>melena</strong> (black tarry stool)<br>Lower GI bleed (below ligament of Treitz) → <strong>hematochezia</strong> (bright red blood per rectum)</div>
+      </div>
+      <div class="vocab-panel" id="pt-oral">
+        <div class="path-item"><div><div class="path-name">Periodontal disease</div><div class="path-def">Disease of the tissues surrounding the teeth (peri- = around + odont/o = tooth); gingivitis → periodontitis → tooth loss</div></div></div>
+        <div class="path-item"><div><div class="path-name">Pyorrhea</div><div class="path-def">Discharge of pus from the gums (py/o + -rrhea); advanced gum disease</div></div></div>
+        <div class="path-item"><div><div class="path-name">Anastomosis</div><div class="path-def">Surgical connection between two hollow structures (e.g. bowel segments); created after resection of diseased bowel</div></div></div>
+        <div class="path-item"><div><div class="path-name">Nausea &amp; Emesis</div><div class="path-def">Nausea = urge to vomit; Emesis (-emesis) = act of vomiting</div></div></div>
+        <div class="path-item"><div><div class="path-name">Constipation</div><div class="path-def">Infrequent, difficult, or hard stools; reduced bowel motility; many causes</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROCEDURES ===== -->
+  <div class="section" id="sec-procedures">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V8l-5-5zM9 3v5h11"/></svg>
+          Diagnostic Procedures
+        </div>
+        <div class="path-item"><div><div class="path-name">Endoscopy (endo- + -scopy)</div><div class="path-def">Visual examination of inside body cavities using a flexible scope; can also take biopsies and remove polyps</div></div></div>
+        <div class="path-item"><div><div class="path-name">Colonoscopy</div><div class="path-def">col/o + -scopy; visual exam of the entire colon; gold standard for colorectal cancer screening; removes polyps</div></div></div>
+        <div class="path-item"><div><div class="path-name">Upper GI series</div><div class="path-def">X-rays of esophagus, stomach, duodenum after swallowing barium contrast; evaluates swallowing/reflux</div></div></div>
+        <div class="path-item"><div><div class="path-name">Barium enema (BE)</div><div class="path-def">X-ray of colon after barium is introduced rectally; evaluates colon structure</div></div></div>
+        <div class="path-item"><div><div class="path-name">Hemoccult test (FOBT)</div><div class="path-def">Fecal occult blood test; detects hidden blood in stool; colorectal cancer screening tool</div></div></div>
+        <div class="path-item"><div><div class="path-name">Liver function tests (LFTs)</div><div class="path-def">Blood tests measuring liver enzymes (ALT, AST, ALP) and bilirubin; assess hepatic function</div></div></div>
+        <div class="path-item"><div><div class="path-name">ERCP</div><div class="path-def">Endoscopic retrograde cholangiopancreatography; scope + X-ray; diagnoses/treats bile duct and pancreatic duct disorders</div></div></div>
+        <div class="path-item"><div><div class="path-name">Ultrasound (abdomen)</div><div class="path-def">Imaging of abdominal organs; preferred for gallstones (cholelithiasis) and liver assessment</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--coral)">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Therapeutic Procedures
+        </div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-400);margin-bottom:6px">GI tract surgery</div>
+        <div class="path-item"><div><div class="path-name">Colostomy (col/o + -stomy)</div><div class="path-def">Surgical creation of an opening from the colon to the abdominal wall; stoma diverts feces into a bag</div></div></div>
+        <div class="path-item"><div><div class="path-name">Anastomosis</div><div class="path-def">Surgical connection of two bowel ends after resection of diseased segment</div></div></div>
+        <div class="path-item"><div><div class="path-name">Herniorrhaphy (herni/o + -rrhaphy)</div><div class="path-def">Surgical repair of a hernia (-rrhaphy = suturing/repair)</div></div></div>
+        <div class="path-item"><div><div class="path-name">Appendectomy (append/o + -ectomy)</div><div class="path-def">Surgical removal of the appendix; treatment for appendicitis</div></div></div>
+        <div class="path-item"><div><div class="path-name">Gastrectomy (gastr/o + -ectomy)</div><div class="path-def">Surgical removal of all or part of the stomach</div></div></div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-400);margin:10px 0 6px">Liver &amp; gallbladder</div>
+        <div class="path-item"><div><div class="path-name">Cholecystectomy (cholecyst/o + -ectomy)</div><div class="path-def">Surgical removal of the gallbladder; laparoscopic is most common; treats cholecystitis/cholelithiasis</div></div></div>
+        <div class="path-item"><div><div class="path-name">Liver biopsy (hepat/o)</div><div class="path-def">Removal of liver tissue sample for histological examination; diagnoses cirrhosis, hepatitis, tumors</div></div></div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-400);margin:10px 0 6px">Pharmacology</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">
+          <span class="badge badge-blue">Antacids</span>
+          <span class="badge badge-teal">Proton pump inhibitors (PPIs)</span>
+          <span class="badge badge-amber">H2 blockers</span>
+          <span class="badge badge-coral">Antiemetics</span>
+          <span class="badge badge-green">Laxatives</span>
+          <span class="badge badge-violet">Antidiarrheals</span>
+          <span class="badge badge-slate">Antibiotics (H. pylori)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VOCAB ===== -->
+  <div class="section" id="sec-vocab">
+    <div class="sub-tabs" id="vocab-tabs">
+      <button class="sub-tab active" onclick="showVocab('combining',this)">Combining forms</button>
+      <button class="sub-tab" onclick="showVocab('prefixes',this)">Prefixes</button>
+      <button class="sub-tab" onclick="showVocab('suffixes',this)">Suffixes</button>
+      <button class="sub-tab" onclick="showVocab('decode',this)">Term decoding</button>
+    </div>
+    <div class="card">
+      <div class="vocab-panel active" id="vt-combining">
+        <table class="vocab-table"><thead><tr><th>Combining form</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+          <tr><td><code>append/o, appendic/o</code></td><td>appendix</td><td>appendicitis, appendectomy</td></tr>
+          <tr><td><code>cec/o</code></td><td>cecum</td><td>cecostomy</td></tr>
+          <tr><td><code>chol/e, chole-</code></td><td>bile</td><td>cholecystitis, cholelithiasis</td></tr>
+          <tr><td><code>cholecyst/o</code></td><td>gallbladder</td><td>cholecystectomy</td></tr>
+          <tr><td><code>choledoch/o</code></td><td>common bile duct</td><td>choledocholithiasis</td></tr>
+          <tr><td><code>col/o, colon/o</code></td><td>colon (large intestine)</td><td>colonoscopy, colostomy</td></tr>
+          <tr><td><code>dent/i, odont/o</code></td><td>tooth/teeth</td><td>periodontitis, orthodontics</td></tr>
+          <tr><td><code>duoden/o</code></td><td>duodenum</td><td>duodenal ulcer</td></tr>
+          <tr><td><code>enter/o</code></td><td>small intestine</td><td>gastroenteritis, enteritis</td></tr>
+          <tr><td><code>esophag/o</code></td><td>esophagus</td><td>esophagitis, esophagoscopy</td></tr>
+          <tr><td><code>gastr/o</code></td><td>stomach</td><td>gastritis, gastrectomy</td></tr>
+          <tr><td><code>gingiv/o</code></td><td>gums (gingiva)</td><td>gingivitis</td></tr>
+          <tr><td><code>gloss/o, lingu/o</code></td><td>tongue</td><td>glossitis, sublingual</td></tr>
+          <tr><td><code>hemat/o</code></td><td>blood</td><td>hematemesis, hematochezia</td></tr>
+          <tr><td><code>hepat/o</code></td><td>liver</td><td>hepatitis, hepatomegaly</td></tr>
+          <tr><td><code>herni/o</code></td><td>hernia</td><td>herniorrhaphy, hernioplasty</td></tr>
+          <tr><td><code>ile/o</code></td><td>ileum (last small intestine)</td><td>ileostomy, ileitis</td></tr>
+          <tr><td><code>jejun/o</code></td><td>jejunum (middle small intestine)</td><td>jejunostomy</td></tr>
+          <tr><td><code>or/o, stomat/o</code></td><td>mouth</td><td>oral, stomatitis</td></tr>
+          <tr><td><code>pancreat/o</code></td><td>pancreas</td><td>pancreatitis, pancreatectomy</td></tr>
+          <tr><td><code>proct/o, rect/o</code></td><td>rectum/anus</td><td>proctoscopy, rectocele</td></tr>
+          <tr><td><code>py/o</code></td><td>pus</td><td>pyorrhea</td></tr>
+          <tr><td><code>pylor/o</code></td><td>pylorus (stomach outlet)</td><td>pyloric stenosis, pylorotomy</td></tr>
+          <tr><td><code>sigmoid/o</code></td><td>sigmoid colon</td><td>sigmoidoscopy</td></tr>
+        </tbody></table>
+      </div>
+      <div class="vocab-panel" id="vt-prefixes">
+        <table class="vocab-table"><thead><tr><th>Prefix</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+          <tr><td><code>a-</code></td><td>without, absence</td><td>atresia (no opening)</td></tr>
+          <tr><td><code>dia-</code></td><td>through, complete</td><td>diarrhea (flow through)</td></tr>
+          <tr><td><code>dys-</code></td><td>difficult, painful, abnormal</td><td>dysphagia, dyspepsia</td></tr>
+          <tr><td><code>endo-</code></td><td>within, inside</td><td>endoscopy (look inside)</td></tr>
+          <tr><td><code>peri-</code></td><td>around</td><td>periodontal (around tooth)</td></tr>
+          <tr><td><code>re-</code></td><td>back, again</td><td>reflux (flow back)</td></tr>
+        </tbody></table>
+      </div>
+      <div class="vocab-panel" id="vt-suffixes">
+        <table class="vocab-table"><thead><tr><th>Suffix</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+          <tr><td><code>-chezia</code></td><td>defecation/passage of stool</td><td>hematochezia (blood in stool)</td></tr>
+          <tr><td><code>-ectomy</code></td><td>surgical removal</td><td>cholecystectomy, appendectomy</td></tr>
+          <tr><td><code>-emesis</code></td><td>vomiting</td><td>hematemesis (vomiting blood)</td></tr>
+          <tr><td><code>-flux</code></td><td>flow</td><td>reflux (backward flow)</td></tr>
+          <tr><td><code>-itis</code></td><td>inflammation</td><td>hepatitis, gastroenteritis</td></tr>
+          <tr><td><code>-pepsia</code></td><td>digestion</td><td>dyspepsia (difficult digestion)</td></tr>
+          <tr><td><code>-phagia</code></td><td>swallowing, eating</td><td>dysphagia (difficult swallowing)</td></tr>
+          <tr><td><code>-rrhaphy</code></td><td>suturing, repair</td><td>herniorrhaphy</td></tr>
+          <tr><td><code>-rrhea</code></td><td>flow, discharge</td><td>diarrhea, pyorrhea</td></tr>
+          <tr><td><code>-scopy</code></td><td>visual examination</td><td>colonoscopy, endoscopy</td></tr>
+          <tr><td><code>-stalsis</code></td><td>contraction</td><td>peristalsis (around contraction)</td></tr>
+          <tr><td><code>-stomy</code></td><td>create an opening</td><td>colostomy, ileostomy</td></tr>
+          <tr><td><code>-tresia</code></td><td>opening</td><td>atresia (no opening; a- + -tresia)</td></tr>
+        </tbody></table>
+      </div>
+      <div class="vocab-panel" id="vt-decode">
+        <table class="vocab-table"><thead><tr><th>Term</th><th>Word parts</th><th>Definition</th></tr></thead><tbody>
+          <tr><td>Appendicitis</td><td>appendic/o + -itis</td><td>Inflammation of the appendix</td></tr>
+          <tr><td>Cholecystectomy</td><td>cholecyst/o + -ectomy</td><td>Surgical removal of the gallbladder</td></tr>
+          <tr><td>Colonoscopy</td><td>col/o + -scopy</td><td>Visual examination of the colon</td></tr>
+          <tr><td>Colostomy</td><td>col/o + -stomy</td><td>Creating an opening from the colon to the body surface</td></tr>
+          <tr><td>Diarrhea</td><td>dia- + -rrhea</td><td>Flow through; frequent loose stools</td></tr>
+          <tr><td>Dyspepsia</td><td>dys- + -pepsia</td><td>Difficult digestion; indigestion</td></tr>
+          <tr><td>Dysphagia</td><td>dys- + -phagia</td><td>Difficult swallowing</td></tr>
+          <tr><td>Esophageal atresia</td><td>esophag/o + a- + -tresia</td><td>Esophagus without an opening (congenital)</td></tr>
+          <tr><td>Gastroenteritis</td><td>gastr/o + enter/o + -itis</td><td>Inflammation of stomach and small intestine</td></tr>
+          <tr><td>Hematemesis</td><td>hemat/o + -emesis</td><td>Vomiting of blood</td></tr>
+          <tr><td>Hematochezia</td><td>hemat/o + -chezia</td><td>Passage of blood per rectum</td></tr>
+          <tr><td>Hepatitis</td><td>hepat/o + -itis</td><td>Inflammation of the liver</td></tr>
+          <tr><td>Herniorrhaphy</td><td>herni/o + -rrhaphy</td><td>Surgical repair (suturing) of a hernia</td></tr>
+          <tr><td>Peristalsis</td><td>peri- + -stalsis</td><td>Muscular contractions around the GI tract</td></tr>
+          <tr><td>Periodontal</td><td>peri- + odont/o + -al</td><td>Pertaining to around the tooth</td></tr>
+          <tr><td>Pyloric stenosis</td><td>pylor/o + -ic + -stenosis</td><td>Narrowing of the pylorus</td></tr>
+          <tr><td>Pyorrhea</td><td>py/o + -rrhea</td><td>Discharge of pus</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FLASHCARDS ===== -->
+  <div class="section" id="sec-flashcards">
+    <button class="fc-shuffle" onclick="shuffleCards()">⇄ Shuffle cards</button>
+    <div class="fc-nav">
+      <button class="fc-btn" onclick="prevCard()">&#8592;</button>
+      <div class="fc-counter" id="fc-counter">1 / 24</div>
+      <button class="fc-btn" onclick="nextCard()">&#8594;</button>
+    </div>
+    <div class="flip-wrap" onclick="flipCard()">
+      <div class="flip-inner" id="fc-inner">
+        <div class="flip-front"><div class="flip-term" id="fc-term">gastr/o</div><div class="flip-hint">click to reveal</div></div>
+        <div class="flip-back"><div class="flip-def" id="fc-def">stomach</div><div class="flip-ex" id="fc-ex">gastritis, gastrectomy</div></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:10px">Click to flip · Arrows to navigate</div>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <div class="section" id="sec-quiz">
+    <div class="card" id="quiz-card">
+      <div class="quiz-progress" id="quiz-dots"></div>
+      <div class="quiz-q-text" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div id="quiz-feedback" style="display:none"></div>
+      <button class="quiz-next-btn" id="quiz-next" onclick="nextQuestion()" style="display:none">Next question →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS = ['overview','gi-tract','accessory','pathology','procedures','vocab','flashcards','quiz'];
+const visited = new Set(['overview']);
+function showSection(id, btn){
+  SECTIONS.forEach(s=>document.getElementById('sec-'+s).classList.remove('active'));
+  document.querySelectorAll('.nav-row .tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  visited.add(id);
+  const pct = Math.round((visited.size/SECTIONS.length)*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = pct+'%';
+  if(id==='flashcards') renderCard();
+  if(id==='quiz' && !quizStarted) startQuiz();
+}
+function showPath(id,btn){
+  document.querySelectorAll('[id^="pt-"]').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('#path-tabs .sub-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pt-'+id).classList.add('active'); btn.classList.add('active');
+}
+function showVocab(id,btn){
+  document.querySelectorAll('[id^="vt-"]').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('#vocab-tabs .sub-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('vt-'+id).classList.add('active'); btn.classList.add('active');
+}
+
+let allCards = [
+  {term:'gastr/o', def:'stomach', ex:'gastritis, gastrectomy, gastroenteritis'},
+  {term:'enter/o', def:'small intestine', ex:'gastroenteritis, enteritis'},
+  {term:'hepat/o', def:'liver', ex:'hepatitis, hepatomegaly'},
+  {term:'cholecyst/o', def:'gallbladder', ex:'cholecystectomy, cholecystitis'},
+  {term:'col/o, colon/o', def:'colon (large intestine)', ex:'colonoscopy, colostomy'},
+  {term:'esophag/o', def:'esophagus', ex:'esophagitis, GERD'},
+  {term:'pancreat/o', def:'pancreas', ex:'pancreatitis, pancreatectomy'},
+  {term:'append/o, appendic/o', def:'appendix', ex:'appendicitis, appendectomy'},
+  {term:'pylor/o', def:'pylorus (stomach outlet)', ex:'pyloric stenosis, pylorotomy'},
+  {term:'proct/o, rect/o', def:'rectum / anus', ex:'proctoscopy, rectocele'},
+  {term:'herni/o', def:'hernia', ex:'herniorrhaphy, hernioplasty'},
+  {term:'hemat/o', def:'blood', ex:'hematemesis, hematochezia'},
+  {term:'py/o', def:'pus', ex:'pyorrhea'},
+  {term:'or/o', def:'mouth', ex:'oral cavity'},
+  {term:'-emesis', def:'vomiting', ex:'hematemesis (vomiting blood)'},
+  {term:'-chezia', def:'defecation, passage of stool', ex:'hematochezia'},
+  {term:'-phagia', def:'swallowing, eating', ex:'dysphagia'},
+  {term:'-pepsia', def:'digestion', ex:'dyspepsia'},
+  {term:'-stomy', def:'create an opening', ex:'colostomy, ileostomy'},
+  {term:'-rrhaphy', def:'suturing, repair', ex:'herniorrhaphy'},
+  {term:'-stalsis', def:'contraction', ex:'peristalsis'},
+  {term:'dys-', def:'difficult, painful, abnormal', ex:'dysphagia, dyspepsia'},
+  {term:'re-', def:'back, again', ex:'reflux (backward flow)'},
+  {term:'a- + -tresia', def:'without an opening', ex:'esophageal atresia'},
+];
+let fcIdx=0, fcFlipped=false;
+function renderCard(){
+  const c=allCards[fcIdx];
+  document.getElementById('fc-term').textContent=c.term;
+  document.getElementById('fc-def').textContent=c.def;
+  document.getElementById('fc-ex').textContent=c.ex;
+  document.getElementById('fc-counter').textContent=(fcIdx+1)+' / '+allCards.length;
+  document.getElementById('fc-inner').classList.remove('flipped'); fcFlipped=false;
+}
+function flipCard(){ fcFlipped=!fcFlipped; document.getElementById('fc-inner').classList.toggle('flipped',fcFlipped); }
+function nextCard(){ fcIdx=(fcIdx+1)%allCards.length; renderCard(); }
+function prevCard(){ fcIdx=(fcIdx-1+allCards.length)%allCards.length; renderCard(); }
+function shuffleCards(){
+  for(let i=allCards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [allCards[i],allCards[j]]=[allCards[j],allCards[i]]; }
+  fcIdx=0; renderCard();
+}
+
+const QUIZ = [
+  {q:'What does the suffix -emesis mean?', ans:'Vomiting', opts:['Swallowing','Blood','Vomiting','Flow']},
+  {q:'Cholecystectomy is the surgical removal of:', ans:'The gallbladder', opts:['The appendix','The gallbladder','The colon','The stomach']},
+  {q:'Dysphagia means:', ans:'Difficult swallowing', opts:['Difficult digestion','Difficult breathing','Difficult swallowing','Vomiting of blood']},
+  {q:'Which combining form means liver?', ans:'hepat/o', opts:['gastr/o','cholecyst/o','hepat/o','enter/o']},
+  {q:'Hematemesis indicates bleeding from:', ans:'The upper GI tract', opts:['The lower GI tract','The upper GI tract','The gallbladder','The pancreas']},
+  {q:'Colostomy (col/o + -stomy) means:', ans:'Creating a colon opening to the body surface', opts:['Removing the colon','Viewing the colon','Creating a colon opening to the body surface','Repairing the colon']},
+  {q:'Peristalsis (peri- + -stalsis) means:', ans:'Muscular contractions around the GI tract', opts:['Inflammation around the tooth','Muscular contractions around the GI tract','Flow through the intestine','Surgical repair of hernia']},
+  {q:'Pyloric stenosis involves:', ans:'Narrowing of the stomach outlet', opts:['Stomach inflammation','Narrowing of the stomach outlet','Rupture of the appendix','Reflux of stomach acid']},
+  {q:'Hematochezia refers to:', ans:'Bright red blood passed per rectum', opts:['Vomiting of blood','Black tarry stools','Bright red blood passed per rectum','Pus in the stool']},
+  {q:'What does the prefix re- mean in reflux?', ans:'Back, again', opts:['Within','Around','Back, again','Without']},
+  {q:'The primary site of nutrient absorption is:', ans:'The small intestine (enter/o)', opts:['The stomach','The large intestine','The small intestine (enter/o)','The rectum']},
+  {q:'Herniorrhaphy (herni/o + -rrhaphy) means:', ans:'Surgical repair of a hernia', opts:['Surgical removal of a hernia','Surgical repair of a hernia','Creating an opening in the hernia','Viewing a hernia']},
+];
+let qIdx=0, score=0, results=[], quizStarted=false;
+function startQuiz(){ quizStarted=true; qIdx=0; score=0; results=[]; renderQ(); }
+function renderQ(){
+  const q=QUIZ[qIdx];
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  document.getElementById('quiz-q').textContent=(qIdx+1)+'. '+q.q;
+  document.getElementById('quiz-opts').innerHTML=q.opts.map(o=>`<button class="q-opt" onclick="checkAns(this,'${o.replace(/'/g,"\\'")}','${q.ans.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+  const fb=document.getElementById('quiz-feedback'); fb.style.display='none'; fb.className='q-feedback';
+  document.getElementById('quiz-next').style.display='none';
+}
+function checkAns(btn, chosen, correct){
+  document.querySelectorAll('.q-opt').forEach(b=>{ b.disabled=true; if(b.textContent===correct) b.classList.add('correct'); });
+  const isRight=chosen===correct;
+  if(isRight){ score++; btn.classList.add('correct'); } else btn.classList.add('wrong');
+  results.push(isRight);
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  const fb=document.getElementById('quiz-feedback');
+  fb.style.display='block'; fb.className='q-feedback '+(isRight?'correct':'wrong');
+  fb.textContent=isRight?'✓ Correct!':`✗ Correct answer: ${correct}`;
+  const nxt=document.getElementById('quiz-next');
+  nxt.style.display='inline-block';
+  nxt.textContent=qIdx===QUIZ.length-1?'See results':'Next question →';
+}
+function nextQuestion(){
+  qIdx++;
+  if(qIdx>=QUIZ.length){ showScore(); return; }
+  renderQ();
+}
+function showScore(){
+  const pct=Math.round((score/QUIZ.length)*100);
+  const cls=pct>=80?'great':pct>=60?'ok':'retry';
+  const msg=pct>=90?'Outstanding! Chapter 5 mastered.':pct>=70?'Good work! Review a few more terms.':'Keep studying — check the vocabulary and pathology tabs.';
+  document.getElementById('quiz-card').innerHTML=`
+    <div class="score-wrap">
+      <div class="score-big ${cls}">${score}/${QUIZ.length}</div>
+      <div style="font-size:13px;color:var(--gray-400);margin-top:4px">${pct}%</div>
+      <div class="score-msg">${msg}</div>
+      <button class="retry-btn" onclick="retakeQuiz()">Retake quiz</button>
+    </div>`;
+}
+function retakeQuiz(){
+  document.getElementById('quiz-card').innerHTML=`
+    <div class="quiz-progress" id="quiz-dots"></div>
+    <div class="quiz-q-text" id="quiz-q"></div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+    <div id="quiz-feedback" style="display:none"></div>
+    <button class="quiz-next-btn" id="quiz-next" onclick="nextQuestion()" style="display:none">Next question →</button>`;
+  qIdx=0; score=0; results=[]; renderQ();
+}
+</script>
+</body>
+</html>
