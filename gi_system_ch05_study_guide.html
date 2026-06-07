@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5 — Gastrointestinal System | Medical Terminology Study Guide</title>
+<style>
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7f7f7;
+  --color-background-tertiary: #eeeeee;
+  --color-background-info: #e8f0fc;
+  --color-background-success: #e6f4ea;
+  --color-background-warning: #fff8e1;
+  --color-background-danger: #fce8e8;
+  --color-text-primary: #111111;
+  --color-text-secondary: #555555;
+  --color-text-tertiary: #888888;
+  --color-text-info: #1a5c9c;
+  --color-text-success: #1b5e20;
+  --color-text-warning: #854F0B;
+  --color-text-danger: #9c2020;
+  --color-border-primary: rgba(0,0,0,0.4);
+  --color-border-secondary: rgba(0,0,0,0.18);
+  --color-border-tertiary: rgba(0,0,0,0.09);
+  --color-border-info: #185FA5;
+  --color-border-success: #0F6E56;
+  --color-border-warning: #854F0B;
+  --color-border-danger: #c62828;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-primary: #1e1e1e;
+    --color-background-secondary: #2a2a2a;
+    --color-background-tertiary: #333333;
+    --color-background-info: #0d2a45;
+    --color-background-success: #0d2a1a;
+    --color-background-warning: #2a1f00;
+    --color-background-danger: #2a0d0d;
+    --color-text-primary: #eeeeee;
+    --color-text-secondary: #aaaaaa;
+    --color-text-tertiary: #666666;
+    --color-text-info: #7ab3e8;
+    --color-text-success: #81c784;
+    --color-text-warning: #ffcc66;
+    --color-text-danger: #e57373;
+    --color-border-primary: rgba(255,255,255,0.4);
+    --color-border-secondary: rgba(255,255,255,0.15);
+    --color-border-tertiary: rgba(255,255,255,0.08);
+    --color-border-info: #4a90d9;
+    --color-border-success: #4caf78;
+    --color-border-warning: #ffb74d;
+    --color-border-danger: #e57373;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--color-background-secondary);color:var(--color-text-primary);line-height:1.6;padding:0 0 3rem}
+.page-header{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-secondary);padding:1.25rem 2rem;margin-bottom:1.5rem}
+.page-header h1{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.page-header p{font-size:14px;color:var(--color-text-secondary);margin-top:3px}
+.container{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.sg{padding:.5rem 0 2rem}
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab-btn{padding:6px 13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);font-size:13px;cursor:pointer;transition:all .15s}
+.tab-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.tab-btn:hover:not(.active){background:var(--color-background-secondary)}
+.sec{display:none}.sec.active{display:block}
+.sec-hdr{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-secondary);margin:1.4rem 0 .65rem;padding-bottom:4px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.pg{font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1rem;background:var(--color-background-secondary);padding:.75rem 1rem;border-radius:var(--border-radius-md)}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.25rem}
+.stat-chip{padding:6px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);font-size:13px;background:var(--color-background-primary)}
+.stat-chip strong{font-weight:600}
+.route-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;align-items:center}
+.rnode{padding:5px 11px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;border:0.5px solid;cursor:pointer;transition:all .15s}
+.rnode:hover{opacity:.8}.rarr{font-size:13px;color:var(--color-text-tertiary)}
+.route-detail{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.2rem;font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:1.25rem;display:none}
+.route-detail.show{display:block}
+.route-detail .rd-title{font-weight:600;color:var(--color-text-primary);margin-bottom:6px;font-size:14px}
+.route-detail .rd-cf{font-size:11px;font-weight:600;background:var(--color-background-info);color:var(--color-text-info);padding:2px 7px;border-radius:var(--border-radius-md);margin-right:8px}
+.route-detail .rd-body{margin-top:8px}
+.dtable{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:.5rem;table-layout:fixed;background:var(--color-background-primary);border-radius:var(--border-radius-lg);overflow:hidden}
+.dtable th{text-align:left;padding:8px 13px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.dtable td{padding:9px 13px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;color:var(--color-text-secondary)}
+.dtable tr:last-child td{border-bottom:none}
+.dtable tr:hover td{background:var(--color-background-secondary)}
+.dtable .wp{font-weight:600;font-style:italic;color:var(--color-text-primary);font-size:14px}
+.dtable .mean{font-weight:600;color:var(--color-text-primary)}
+.dtable .eg{color:var(--color-text-secondary);font-size:12px;margin-top:3px}
+.tpill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:600}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.ccard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem}
+.ccard .ctitle{font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:4px}
+.ccard .cwt{font-size:11px;font-weight:600;padding:2px 7px;border-radius:var(--border-radius-md);display:inline-block;margin-bottom:6px}
+.ccard .cdef{font-size:12px;color:var(--color-text-secondary);line-height:1.55}
+.ccard .cnote{font-size:11px;color:var(--color-text-tertiary);margin-top:4px;font-style:italic}
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.acc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem}
+.acc .an{font-size:14px;font-weight:600;color:var(--color-text-primary);margin-bottom:3px}
+.acc .acf{font-size:11px;font-weight:600;padding:2px 7px;border-radius:var(--border-radius-md);display:inline-block;margin-bottom:5px}
+.acc .ad{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.fc-controls{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap}
+.fc-sel{padding:6px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px}
+.flashcard{background:var(--color-background-primary);border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:1.75rem;min-height:175px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;position:relative}
+.flashcard:hover{border-color:var(--color-border-primary)}
+.fc-badge{position:absolute;top:11px;left:13px;font-size:11px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:600}
+.fc-front{font-size:21px;font-weight:500;text-align:center;color:var(--color-text-primary)}
+.fc-back{display:none;text-align:center}
+.fc-back .meaning{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.fc-back .example{font-size:12px;color:var(--color-text-secondary)}
+.fc-hint{font-size:12px;color:var(--color-text-tertiary);margin-top:.75rem}
+.fc-prog{font-size:13px;color:var(--color-text-secondary);margin-left:auto}
+.fc-actions{display:flex;gap:8px;margin-top:.9rem;flex-wrap:wrap;justify-content:center}
+.btn{padding:7px 16px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px;cursor:pointer;transition:all .15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-ok{border-color:var(--color-border-success);color:var(--color-text-success)}.btn-ok:hover{background:var(--color-background-success)}
+.btn-no{border-color:var(--color-border-danger);color:var(--color-text-danger)}.btn-no:hover{background:var(--color-background-danger)}
+.fc-score{font-size:13px;color:var(--color-text-secondary);margin-top:.75rem}
+.ref-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:.75rem;align-items:center}
+.ref-search{flex:1;min-width:170px;padding:8px 12px;border-radius:var(--border-radius-md);border:1px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px}
+.filt{padding:5px 11px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);font-size:12px;cursor:pointer}
+.filt.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.ref-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;background:var(--color-background-primary);border-radius:var(--border-radius-lg);overflow:hidden}
+.ref-table th{text-align:left;padding:8px 12px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);font-weight:600;font-size:11px;text-transform:uppercase}
+.ref-table td{padding:8px 12px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top}
+.ref-table tr:last-child td{border-bottom:none}
+.ref-table tr:hover td{background:var(--color-background-secondary)}
+.ref-table col:first-child{width:24%}.ref-table col:nth-child(2){width:13%}
+.quiz-q{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.15rem;margin-bottom:1rem;font-size:15px;font-weight:500;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:1rem}
+.qopt{padding:9px 13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px;cursor:pointer;text-align:left;transition:all .15s}
+.qopt:hover:not(:disabled){background:var(--color-background-secondary)}
+.qopt.correct{background:var(--color-background-success);border-color:var(--color-border-success);color:var(--color-text-success)}
+.qopt.wrong{background:var(--color-background-danger);border-color:var(--color-border-danger);color:var(--color-text-danger)}
+.qfb{font-size:13px;margin-bottom:.9rem;min-height:16px}
+.qctr{font-size:12px;color:var(--color-text-tertiary)}
+.score-wrap{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:2rem;text-align:center}
+.score-num{font-size:40px;font-weight:500}
+.score-lbl{font-size:14px;color:var(--color-text-secondary);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div style="max-width:900px;margin:0 auto">
+    <h1>Chapter 5 — Gastrointestinal System</h1>
+    <p>Medical Terminology Study Guide &nbsp;·&nbsp; 6 Prefixes &nbsp;·&nbsp; 13 Suffixes &nbsp;·&nbsp; 34 Combining Forms &nbsp;·&nbsp; 57 Clinical Terms &nbsp;·&nbsp; 21 A&amp;P Terms</p>
+  </div>
+</div>
+<div class="container">
+<div class="sg">
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('route',this)">GI Route</button>
+  <button class="tab-btn" onclick="showTab('prefixes',this)">Prefixes &amp; Suffixes</button>
+  <button class="tab-btn" onclick="showTab('combining',this)">Combining Forms</button>
+  <button class="tab-btn" onclick="showTab('clinical',this)">Clinical Terms</button>
+  <button class="tab-btn" onclick="showTab('ap',this)">A&amp;P Vocab</button>
+  <button class="tab-btn" onclick="showTab('flashcards',this)">Flashcards</button>
+  <button class="tab-btn" onclick="showTab('reference',this)">Reference</button>
+  <button class="tab-btn" onclick="showTab('quiz',this)">Quiz</button>
+</div>
+
+<!-- GI ROUTE -->
+<div class="sec active" id="tab-route">
+  <div class="stat-row">
+    <span class="stat-chip"><strong>6</strong> prefixes</span>
+    <span class="stat-chip"><strong>13</strong> suffixes</span>
+    <span class="stat-chip"><strong>34</strong> combining forms</span>
+    <span class="stat-chip"><strong>57</strong> clinical terms</span>
+    <span class="stat-chip"><strong>21</strong> A&amp;P terms</span>
+  </div>
+  <div class="pg">The alimentary canal (aliment/o) runs ~9 meters from the oral cavity to the anus. Click any structure below to expand combining forms, key vocab, and clinical connections. Accessory organs (liver, gallbladder, pancreas) support digestion but are not part of the canal itself.</div>
+  <div class="sec-hdr">Alimentary canal — click a structure</div>
+  <div class="route-wrap">
+    <span class="rnode" style="background:#e8f0fc;border-color:#185FA5;color:#0c447c" onclick="showRoute('oral')">Oral cavity</span><span class="rarr">→</span>
+    <span class="rnode" style="background:#e8f0fc;border-color:#185FA5;color:#0c447c" onclick="showRoute('pharynx')">Pharynx</span><span class="rarr">→</span>
+    <span class="rnode" style="background:#e8f0fc;border-color:#185FA5;color:#0c447c" onclick="showRoute('esoph')">Esophagus</span><span class="rarr">→</span>
+    <span class="rnode" style="background:#fff8e1;border-color:#854F0B;color:#412402" onclick="showRoute('stomach')">Stomach</span><span class="rarr">→</span>
+    <span class="rnode" style="background:#fff8e1;border-color:#854F0B;color:#412402" onclick="showRoute('small')">Small intestine</span><span class="rarr">→</span>
+    <span class="rnode" style="background:#eaf3de;border-color:#3B6D11;color:#173404" onclick="showRoute('large')">Large intestine</span><span class="rarr">→</span>
+    <span class="rnode" style="background:#eaf3de;border-color:#3B6D11;color:#173404" onclick="showRoute('rectum')">Rectum &amp; anus</span>
+  </div>
+  <div class="route-detail" id="route-detail"></div>
+  <div class="sec-hdr">Accessory organs</div>
+  <div class="acc-grid">
+    <div class="acc"><span class="acf" style="background:#e8f0fc;color:#0c447c">hepat/o</span><div class="an">Liver</div><div class="ad">Largest solid organ; largest accessory digestive organ. Produces bile (bil/i, chol/e) which emulsifies dietary fats. Bile pathway: hepatocytes → bile canaliculi → hepatic ducts → common hepatic duct → joins cystic duct → common bile duct (choledoch/o) → empties into duodenum at sphincter of Oddi. Additional functions: glucose metabolism, protein synthesis, clotting factors, drug detoxification, vitamin storage. Receives dual blood supply: hepatic artery + portal vein. Right and left lobes (lob/o).</div></div>
+    <div class="acc"><span class="acf" style="background:#fff8e1;color:#412402">cholecyst/o</span><div class="an">Gallbladder</div><div class="ad">Pear-shaped sac on inferior surface of liver. Stores and concentrates bile 5–10×. Releases bile in response to cholecystokinin (CCK) — a peptide hormone from I-cells of small intestine, secreted when dietary fats and proteins enter the duodenum. CCK also stimulates pancreatic enzyme secretion. Disorders: cholelithiasis (stones), cholecystitis (inflammation), choledocholithiasis (stone in common bile duct → obstructive jaundice). Treatment: laparoscopic cholecystectomy.</div></div>
+    <div class="acc"><span class="acf" style="background:#eaf3de;color:#173404">pancreat/o</span><div class="an">Pancreas</div><div class="ad">Elongated gland behind the stomach with dual function. Exocrine (digestive): amylase (carbohydrates → maltose), trypsin and chymotrypsin (proteins → amino acids), lipase (fats → fatty acids). Enzymes secreted through pancreatic duct, merges with common bile duct → empties into duodenum. Also secretes bicarbonate to neutralize gastric acid. Endocrine (hormonal): islets of Langerhans → insulin (beta cells) and glucagon (alpha cells) directly into bloodstream. Disorders: pancreatitis, pancreatic cancer → pancreatectomy.</div></div>
+  </div>
+  <div class="sec-hdr">GI wall layers (tunica layers)</div>
+  <table class="dtable"><colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+    <thead><tr><th>Layer</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td class="mean">Tunica mucosa (innermost)</td><td>Lines the lumen — contacts ingested food. Contains epithelial cells, basement membrane, muscularis mucosae. Site of secretion and absorption. Specialized in each segment (villi in small intestine, rugae in stomach).</td></tr>
+      <tr><td class="mean">Submucosa (middle)</td><td>Dense connective tissue containing blood vessels, lymphatics, and Meissner's plexus (submucosal nerve plexus). Binds mucosa to muscle layer.</td></tr>
+      <tr><td class="mean">Tunica muscularis (outer)</td><td>Smooth muscle responsible for peristalsis (peri- + -stalsis). Contains Auerbach's plexus coordinating motility. Two layers: inner circular + outer longitudinal. Stomach has a third oblique layer.</td></tr>
+      <tr><td class="mean">Serosa / adventitia (outermost)</td><td>Peritoneal covering (serosa) for intraperitoneal organs; adventitia for retroperitoneal organs. Peritoneal cavity (peri- + -toneum) + mesentery (suspends bowel, carries blood vessels).</td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Specialists and functions</div>
+  <div class="card-grid">
+    <div class="ccard"><div class="ctitle">Functions</div><div class="cdef">Ingestion → Mastication (chewing) → Deglutition (swallowing) → Digestion (mechanical + chemical) → Absorption → Defecation (elimination). Peristalsis moves contents throughout.</div></div>
+    <div class="ccard"><div class="ctitle">Specialists</div><div class="cdef"><em>Gastroenterologist:</em> diseases of GI tract. <em>Proctologist:</em> rectum and anus. <em>Dentist / Exodontist:</em> teeth/extractions. <em>Periodontist:</em> gum disease. <em>Pedodontist:</em> pediatric dentistry.</div></div>
+    <div class="ccard"><div class="ctitle">Peritoneal anatomy</div><div class="cdef"><em>Peritoneum (peri-):</em> membrane lining abdominal cavity and organs. <em>Mesentery:</em> double fold of peritoneum suspending small intestine. <em>Omentum:</em> fatty apron covering intestines; limits spread of infection.</div></div>
+  </div>
+</div>
+
+<!-- PREFIXES & SUFFIXES -->
+<div class="sec" id="tab-prefixes">
+  <div class="pg">Chapter 5 has 6 prefixes and 13 suffixes. Several suffixes are unique to GI (-chezia, -pepsia, -stalsis, -tresia). Pay special attention to how combining these parts generates clinical terms.</div>
+  <div class="sec-hdr">Prefixes (6)</div>
+  <table class="dtable"><colgroup><col style="width:12%"><col style="width:24%"><col style="width:64%"></colgroup>
+    <thead><tr><th>Prefix</th><th>Meaning</th><th>Examples &amp; clinical notes</th></tr></thead>
+    <tbody>
+      <tr><td class="wp">a-</td><td class="mean">without, absence of</td><td>Aphagia (a- + -phagia = without swallowing); esophageal atresia (a- + -tresia = absence of opening). Universal prefix — also anuria (Ch.6), azoospermia (Ch.7). <span class="eg">⚠ Be careful: a- (without) vs an/o (anus combining form) vs ana- (apart) — three completely different word parts.</span></td></tr>
+      <tr><td class="wp">dia-</td><td class="mean">through, complete, across</td><td>Diarrhea (dia- + -rrhea = flowing through — contents pass through too quickly). Diagnosis (dia- + gnosis = complete knowledge through). <span class="eg">dia- always implies passing or flowing across something.</span></td></tr>
+      <tr><td class="wp">dys-</td><td class="mean">painful, difficult, abnormal</td><td>Dyspepsia (dys- + -pepsia = difficult/impaired digestion; "indigestion"); dysphagia (dys- + -phagia = difficulty swallowing). Universal prefix — dysuria (Ch.6), dysmenorrhea (Ch.8).</td></tr>
+      <tr><td class="wp">endo-</td><td class="mean">within, inner</td><td>Endoscopy (endo- + -scopy = visual examination within the body). ERCP (endoscopic retrograde cholangiopancreatography). <span class="eg">endoscope = the INSTRUMENT; endoscopy = the PROCEDURE.</span></td></tr>
+      <tr><td class="wp">peri-</td><td class="mean">around, surrounding</td><td>Periodontal disease (peri- + odont/o + -al = around the teeth); peristalsis (peri- + -stalsis = contractions around GI tube); peritoneum (membrane around abdominal organs); peritonitis = rupture complication.</td></tr>
+      <tr><td class="wp">re-</td><td class="mean">back, again</td><td>Reflux (re- + -flux = backward flow of gastric contents). GERD — re- is built into core terminology. <span class="eg">re- tells you direction is REVERSED from normal.</span></td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Suffixes (13)</div>
+  <table class="dtable"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:62%"></colgroup>
+    <thead><tr><th>Suffix</th><th>Meaning</th><th>Examples &amp; clinical notes</th></tr></thead>
+    <tbody>
+      <tr><td class="wp">-chezia</td><td class="mean">defecation, passage of stool</td><td>Hematochezia (hemat/o + -chezia = blood in stool — bright red = lower GI bleed). Unique to GI. <span class="eg">Bright red blood + -chezia → lower GI source (hemorrhoids, diverticulosis).</span></td></tr>
+      <tr><td class="wp">-ectomy</td><td class="mean">surgical removal, excision</td><td>Cholecystectomy, appendectomy, gastrectomy, colectomy, polypectomy, odontectomy, hemorrhoidectomy. Universal suffix across all chapters.</td></tr>
+      <tr><td class="wp">-emesis</td><td class="mean">vomiting</td><td>Hematemesis (hemat/o + -emesis = vomiting blood) → upper GI bleed. Hyperemesis (excessive vomiting). <span class="eg">Appearance of vomit (fresh blood vs coffee-ground) helps locate the bleed.</span></td></tr>
+      <tr><td class="wp">-flux</td><td class="mean">flow</td><td>Reflux (re- + -flux = backward flow). Used specifically in GERD terminology. <span class="eg">From Latin fluere (to flow); re- + -flux = flows back the wrong direction.</span></td></tr>
+      <tr><td class="wp">-itis</td><td class="mean">inflammation</td><td>Appendicitis, hepatitis, gastroenteritis, cholecystitis, pancreatitis, gingivitis, diverticulitis, peritonitis. Most common suffix in medicine.</td></tr>
+      <tr><td class="wp">-pepsia</td><td class="mean">digestion</td><td>Dyspepsia (dys- + -pepsia = impaired digestion; "indigestion"); eupepsia (normal digestion). Unique to GI. <span class="eg">From Greek pepsis (digestion); pepsin = stomach enzyme.</span></td></tr>
+      <tr><td class="wp">-phagia</td><td class="mean">eating, swallowing</td><td>Dysphagia (difficult swallowing); aphagia (without swallowing); polyphagia (excessive eating — DM symptom Ch.14). <span class="eg">-phagia bridges GI (swallowing) and endocrine (appetite) chapters.</span></td></tr>
+      <tr><td class="wp">-rrhaphy</td><td class="mean">surgical repair by suturing</td><td>Herniorrhaphy (herni/o + -rrhaphy = suture repair of hernia). Also colporrhaphy (vaginal wall repair, Ch.8). <span class="eg">-rrhaphy = closing/fixing with sutures; compare -plasty (reshaping/reconstruction).</span></td></tr>
+      <tr><td class="wp">-rrhea</td><td class="mean">flow, discharge</td><td>Diarrhea (dia- + -rrhea = flowing through); pyorrhea (py/o + -rrhea = pus discharge from gums). <span class="eg">-rrhea = abnormal discharge; -rrhagia = hemorrhage/excessive flow — commonly confused pair.</span></td></tr>
+      <tr><td class="wp">-scopy</td><td class="mean">visual examination (process)</td><td>Colonoscopy, endoscopy, proctoscopy, sigmoidoscopy. The PROCESS. <span class="eg">-scope = the INSTRUMENT; -scopy = the PROCEDURE performed with it.</span></td></tr>
+      <tr><td class="wp">-stalsis</td><td class="mean">muscular contraction, movement</td><td>Peristalsis (peri- + -stalsis = wave-like contractions around GI tube propelling food). Absent = ileus. Unique to GI chapter.</td></tr>
+      <tr><td class="wp">-stomy</td><td class="mean">surgical creation of an opening</td><td>Colostomy (col/o + -stomy = opening of colon to abdominal wall); ileostomy, gastrostomy (feeding tube). <span class="eg">-stomy = NEW OPENING; -tomy = incision; -ectomy = removal — suffix changes everything.</span></td></tr>
+      <tr><td class="wp">-tresia</td><td class="mean">opening (with a- = absence of normal opening)</td><td>Esophageal atresia (congenital absence of esophageal lumen). Neonatal emergency — often with tracheoesophageal fistula (TEF). Unique, rare suffix.</td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Critical look-alike / sound-alike pairs</div>
+  <div class="card-grid">
+    <div class="ccard"><div class="ctitle">-rrhea vs -rrhagia</div><div class="cdef">-rrhea = FLOW or DISCHARGE (diarrhea, pyorrhea, amenorrhea). -rrhagia = EXCESSIVE/HEMORRHAGIC FLOW (menorrhagia). Different clinical severity — -rrhagia implies hemorrhage.</div></div>
+    <div class="ccard"><div class="ctitle">-stomy vs -tomy vs -ectomy</div><div class="cdef">-stomy = new OPENING (colostomy). -tomy = INCISION (pyloromyotomy, laparotomy). -ectomy = REMOVAL (cholecystectomy). Same root, completely different procedures.</div></div>
+    <div class="ccard"><div class="ctitle">-scope vs -scopy</div><div class="cdef">-scope = the INSTRUMENT (colonoscope, endoscope). -scopy = the PROCEDURE (colonoscopy, endoscopy). One is a noun (device), one is a process.</div></div>
+    <div class="ccard"><div class="ctitle">a- vs an/o vs ana-</div><div class="cdef">a- = WITHOUT (aphagia, atresia). an/o = ANUS (combining form). ana- = APART (anastomosis). Three separate word parts that look similar — context is essential.</div></div>
+  </div>
+</div>
+
+<!-- COMBINING FORMS -->
+<div class="sec" id="tab-combining">
+  <div class="pg">34 combining forms organized by anatomical region. From the PDF (15 core) plus lecture slides (19 additional). Many structures have multiple combining forms — learn the context in which each is used.</div>
+  <div class="sec-hdr">Oral cavity &amp; throat</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:60%"></colgroup>
+    <thead><tr><th>Combining form</th><th>Meaning</th><th>Clinical examples &amp; notes</th></tr></thead>
+    <tbody>
+      <tr><td class="wp">or/o, stom/o, stomat/o</td><td>mouth, oral cavity</td><td>Oral, stomatitis, stomatoplasty. <span class="eg">⚠ stom/o = mouth; gastr/o = stomach — these are different structures. A classic exam error.</span></td></tr>
+      <tr><td class="wp">labi/o, cheil/o</td><td>lips</td><td>Labial, cheilitis (lip inflammation), cleft lip repair (cheiloschisis).</td></tr>
+      <tr><td class="wp">bucc/o</td><td>cheek</td><td>Buccal (pertaining to the cheek); buccal medication administration (absorbed through cheek mucosa).</td></tr>
+      <tr><td class="wp">gloss/o, lingu/o</td><td>tongue</td><td>Glossitis, sublingual (under the tongue — e.g. sublingual nitroglycerin), lingual tonsils.</td></tr>
+      <tr><td class="wp">palat/o</td><td>palate (roof of mouth)</td><td>Palatoplasty (repair of cleft palate). Hard palate (anterior bony) + soft palate (posterior).</td></tr>
+      <tr><td class="wp">dent/i, odont/o</td><td>tooth, teeth</td><td>Dental, odontectomy (surgical tooth extraction), orthodontics, periodontal (peri- + odont/o = around the teeth).</td></tr>
+      <tr><td class="wp">gingiv/o</td><td>gums (gingiva)</td><td>Gingivitis (earliest stage of periodontal disease — reversible), gingival recession.</td></tr>
+      <tr><td class="wp">uvul/o</td><td>uvula</td><td>Uvulitis, uvulectomy. Uvula = "little grape" (Latin). Hangs from soft palate; role in swallowing and phonation.</td></tr>
+      <tr><td class="wp">sial/o, sialaden/o</td><td>saliva, salivary gland</td><td>Sialadenitis (inflammation — e.g., mumps parotitis), sialolithiasis (salivary stones). Three pairs: parotid, sublingual, submandibular.</td></tr>
+      <tr><td class="wp">pharyng/o</td><td>pharynx (throat)</td><td>Pharyngitis, pharyngeal. Three regions: nasopharynx (nasal), oropharynx (oral), hypopharynx/laryngopharynx.</td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Esophagus &amp; stomach</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:60%"></colgroup>
+    <thead><tr><th>Combining form</th><th>Meaning</th><th>Clinical examples &amp; notes</th></tr></thead>
+    <tbody>
+      <tr><td class="wp">esophag/o</td><td>esophagus</td><td>Esophageal atresia (-tresia), esophagitis (from GERD), esophageal varices (dilated veins in cirrhosis), EGD (esophagogastroduodenoscopy). LES = lower esophageal sphincter = cardiac sphincter = gastroesophageal sphincter — all the same structure.</td></tr>
+      <tr><td class="wp">gastr/o</td><td>stomach</td><td>Gastritis, gastroenteritis, gastroesophageal (GERD), gastrectomy, gastrostomy (feeding tube), gastroenterology. Most frequently used GI combining form. Four regions: cardia (cardi/o), fundus (fund/o), body (corpor/o), pylorus (pylor/o).</td></tr>
+      <tr><td class="wp">pylor/o</td><td>pylorus (gastric outlet valve)</td><td>Pyloric stenosis (narrowing → projectile vomiting in infants), pyloromyotomy (surgical incision of pyloric muscle), pyloroplasty (widening).</td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Small intestine</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:60%"></colgroup>
+    <thead><tr><th>Combining form</th><th>Meaning</th><th>Clinical examples &amp; notes</th></tr></thead>
+    <tbody>
+      <tr><td class="wp">enter/o</td><td>small intestine</td><td>Gastroenteritis, gastroenterology, enteritis, parenteral (par- + enter/o = alongside the intestine = IV nutrition bypassing the gut).</td></tr>
+      <tr><td class="wp">duoden/o</td><td>duodenum</td><td>Duodenal ulcer (peptic ulcer disease), duodenoscopy (for ERCP). Receives chyme + bile + pancreatic enzymes. Named for being 12 finger-widths long (~25 cm).</td></tr>
+      <tr><td class="wp">jejun/o</td><td>jejunum</td><td>Jejunostomy (feeding tube), jejunectomy. Primary site of nutrient absorption. "Fasting/empty" — always found empty at autopsy.</td></tr>
+      <tr><td class="wp">ile/o</td><td>ileum (terminal small intestine)</td><td>Ileostomy, ileocecal sphincter. Crohn's disease most commonly affects the terminal ileum. <span class="eg">⚠ Ileum (ile/o = intestine) vs ilium (hip bone) — different spelling, completely different structure. High-frequency exam trap.</span></td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Large intestine, rectum &amp; anus</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:60%"></colgroup>
+    <thead><tr><th>Combining form</th><th>Meaning</th><th>Clinical examples &amp; notes</th></tr></thead>
+    <tbody>
+      <tr><td class="wp">col/o, colon/o</td><td>colon, large intestine</td><td>Colostomy, colitis (ulcerative colitis), colonoscopy (colon/o preferred before -scopy), colorectal cancer. Segments: cecum, ascending, transverse, descending, sigmoid, rectum.</td></tr>
+      <tr><td class="wp">cec/o</td><td>cecum</td><td>Cecostomy, cecal volvulus (life-threatening twist). Appendix attaches here. Ileocecal sphincter prevents backflow.</td></tr>
+      <tr><td class="wp">append/o, appendic/o</td><td>appendix</td><td>Appendicitis, appendectomy. McBurney's point = 1/3 from ASIS to umbilicus in RLQ. Appendic/o preferred in compound terms.</td></tr>
+      <tr><td class="wp">sigmoid/o</td><td>sigmoid colon</td><td>Sigmoidoscopy, sigmoid volvulus, diverticulosis (most common here). S-shaped, like the Greek letter sigma (σ).</td></tr>
+      <tr><td class="wp">rect/o</td><td>rectum</td><td>Rectal exam, rectocele (rectal herniation into vaginal wall). Stores formed feces before defecation.</td></tr>
+      <tr><td class="wp">an/o</td><td>anus</td><td>Anal fissure, anal fistula, anorectal manometry. <span class="eg">⚠ an/o (anus) vs a- (prefix: without) vs ana- (prefix: apart) — three distinct word parts.</span></td></tr>
+      <tr><td class="wp">proct/o</td><td>anus AND rectum (combined)</td><td>Proctologist, proctoscopy, proctitis. Proct/o covers BOTH structures simultaneously — used when talking about the anorectal region.</td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Accessory organs, bile &amp; other</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:60%"></colgroup>
+    <thead><tr><th>Combining form</th><th>Meaning</th><th>Clinical examples &amp; notes</th></tr></thead>
+    <tbody>
+      <tr><td class="wp">hepat/o</td><td>liver</td><td>Hepatitis (A/B/C), hepatomegaly, hepatocellular carcinoma (HCC), hepatic duct. Largest solid organ; accessory digestive organ that produces bile.</td></tr>
+      <tr><td class="wp">cholecyst/o</td><td>gallbladder</td><td>Cholecystectomy, cholecystitis, cholecystography (X-ray imaging, largely replaced by ultrasound). CCK triggers bile release.</td></tr>
+      <tr><td class="wp">choledoch/o</td><td>common bile duct</td><td>Choledocholithiasis (stone in common bile duct), choledochotomy (incision to remove stone). ERCP diagnoses and treats common bile duct pathology.</td></tr>
+      <tr><td class="wp">bil/i, chol/e</td><td>bile, gall</td><td>Bile duct, biliary colic, bilirubin, cholelithiasis (chol/e + lith/o + -iasis = gallstones), cholangitis (bile duct inflammation).</td></tr>
+      <tr><td class="wp">pancreat/o</td><td>pancreas</td><td>Pancreatitis (elevated amylase + lipase), pancreatectomy, pancreatic duct. ERCP images pancreatic duct.</td></tr>
+      <tr><td class="wp">hemat/o</td><td>blood</td><td>Hematemesis (blood vomit — upper GI), hematochezia (blood in stool — lower GI), hemoccult test. Universal combining form across all chapters.</td></tr>
+      <tr><td class="wp">herni/o</td><td>hernia, rupture</td><td>Herniorrhaphy (suture repair), inguinal hernia (most common), hiatal hernia, femoral hernia.</td></tr>
+      <tr><td class="wp">py/o</td><td>pus</td><td>Pyorrhea (py/o + -rrhea = pus discharge from gums in severe periodontitis). Also pyuria (pus in urine, Ch.6).</td></tr>
+      <tr><td class="wp">aliment/o</td><td>nourishment, food</td><td>Alimentary canal = entire GI tract from mouth to anus; aliment/o + -ary = pertaining to nourishment.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CLINICAL TERMS -->
+<div class="sec" id="tab-clinical">
+  <div class="pg">57 clinical terms organized by category — covering diseases, diagnostic tests, and surgical/therapeutic procedures. Content drawn from both the PDF term list and all 26 lecture slides.</div>
+  <div class="sec-hdr">GI bleeding terms</div>
+  <div class="card-grid">
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">hemat/o + -emesis</span><div class="ctitle">Hematemesis</div><div class="cdef">Vomiting of blood. Upper GI bleed (esophageal varices, PUD, Mallory-Weiss tear). Fresh red blood = active bleed; "coffee-ground" = older, partially digested blood.</div><div class="cnote">Dx: urgent upper endoscopy (EGD)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">hemat/o + -chezia</span><div class="ctitle">Hematochezia</div><div class="cdef">Bright red blood per rectum. Lower GI bleed (hemorrhoids, diverticulosis, AV malformation, colorectal cancer). Bright red = rapid or distal bleed.</div><div class="cnote">Dx: colonoscopy</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">Greek melas = black</span><div class="ctitle">Melena</div><div class="cdef">Black, tarry, foul-smelling stools from digested blood. Indicates upper GI bleed (proximal to ileocecal valve). Requires ≥50-100 mL blood. Iron supplements cause black stools (not tarry — distinguish clinically).</div><div class="cnote">Dx: EGD to locate source</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">hemat/o + occult</span><div class="ctitle">Hemoccult test (FOBT)</div><div class="cdef">Fecal occult blood test — detects hidden blood in stool. Colorectal cancer screening. Positive result requires colonoscopy. FIT (fecal immunochemical test) is the newer, more specific version.</div><div class="cnote">Annual FIT or every 3 years FOBT for CRC screening</div></div>
+  </div>
+  <div class="sec-hdr">Inflammatory &amp; structural conditions</div>
+  <div class="card-grid">
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">appendic/o + -itis</span><div class="ctitle">Appendicitis</div><div class="cdef">Inflammation of vermiform appendix. Periumbilical pain migrating to RLQ (McBurney's point), nausea, fever, rebound tenderness. Risk of rupture → peritonitis.</div><div class="cnote">Rx: appendectomy (laparoscopic or open)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">gastr/o + enter/o + -itis</span><div class="ctitle">Gastroenteritis</div><div class="cdef">Inflammation of stomach and small intestine. Most common cause: norovirus. Also Rotavirus (children), Salmonella, E. coli. Nausea, vomiting, diarrhea, cramping. Dehydration risk.</div><div class="cnote">Rx: supportive — hydration, rest</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">gastr/o + esophag/o + re-</span><div class="ctitle">GERD</div><div class="cdef">Gastroesophageal reflux disease — chronic acid reflux from incompetent LES. Heartburn, regurgitation, chest pain. Complications: esophagitis, Barrett esophagus (→ adenocarcinoma risk).</div><div class="cnote">Rx: PPIs, H2 blockers, lifestyle, Nissen fundoplication</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">dys- + -pepsia</span><div class="ctitle">Dyspepsia</div><div class="cdef">Impaired digestion — epigastric discomfort, bloating, early satiety, nausea. "Indigestion." Associated with GERD, PUD, H. pylori, or functional causes.</div><div class="cnote">Dx: EGD if alarm features; H. pylori test-and-treat</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">dys- + -phagia</span><div class="ctitle">Dysphagia</div><div class="cdef">Difficulty swallowing. Oropharyngeal (stroke, neurological) or esophageal (stricture, cancer, achalasia). Risk of aspiration pneumonia.</div><div class="cnote">Dx: barium swallow or EGD</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">esophag/o + a- + -tresia</span><div class="ctitle">Esophageal atresia</div><div class="cdef">Congenital malformation — esophagus ends in a blind pouch. Neonatal emergency: infant cannot swallow, aspiration risk. Often with tracheoesophageal fistula (TEF).</div><div class="cnote">Dx: failure to pass NG tube at birth; urgent surgical repair</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">pylor/o + stenosis</span><div class="ctitle">Pyloric stenosis</div><div class="cdef">Narrowing of the pylorus. Infantile: projectile, non-bilious vomiting at 2-6 weeks. "Olive" mass palpable in epigastrium. Hypochloremic hypokalemic alkalosis.</div><div class="cnote">Dx: ultrasound; Rx: Ramstedt pyloromyotomy</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">diverticul/o + -osis</span><div class="ctitle">Diverticulosis</div><div class="cdef">Multiple diverticula (pouches) in colon wall — most common in sigmoid colon. Usually asymptomatic. Diverticulitis = inflamed/infected pouches (LLQ pain, fever, elevated WBC).</div><div class="cnote">Prevention: high-fiber diet; Rx diverticulitis: antibiotics ± surgery</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">dia- + -rrhea</span><div class="ctitle">Diarrhea</div><div class="cdef">Loose, watery, frequent stools (>3/day). Causes: viral (norovirus), bacterial (C. diff, Salmonella), parasitic, IBS, IBD, medications. Acute (&lt;4 weeks) vs chronic (&gt;4 weeks).</div><div class="cnote">Risk: dehydration; C. diff = antibiotic-associated</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">abnormal tissue growth</span><div class="ctitle">Polyp</div><div class="cdef">Abnormal growth projecting from mucous membrane. Colonic adenomatous polyps are precancerous — progress to colorectal cancer over 10+ years. Removed during colonoscopy (polypectomy).</div><div class="cnote">Colonoscopy screening prevents CRC by removing polyps</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">Greek eilein = to roll up</span><div class="ctitle">Ileus</div><div class="cdef">Failure of intestinal contents to progress. Paralytic (absent peristalsis — post-op, medications) or mechanical (physical blockage — adhesions, volvulus).</div><div class="cnote">Dx: AXR (air-fluid levels); Rx: nasogastric tube decompression</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fce8e8;color:#501313">peri- + odont/o + -al</span><div class="ctitle">Periodontal disease</div><div class="cdef">Disease of supporting structures around teeth: gingivitis (reversible) → periodontitis (involves bone/ligament, irreversible). Bacterial plaque/calculus. Pyorrhea = pus discharge (severe stage).</div><div class="cnote">Rx: scaling, root planing, antibiotics, surgery; specialist: periodontist</div></div>
+  </div>
+  <div class="sec-hdr">Liver, gallbladder &amp; bile disorders</div>
+  <div class="card-grid">
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">hepat/o + -itis</span><div class="ctitle">Hepatitis</div><div class="cdef">Liver inflammation. Viral: Hep A (fecal-oral, acute, self-limiting), Hep B (blood/sexual — acute or chronic → cirrhosis/HCC), Hep C (blood — mostly chronic → cirrhosis/cancer). Also: alcoholic, autoimmune, drug-induced.</div><div class="cnote">Labs: elevated ALT, AST; LFTs (liver function tests)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">Greek kirrhos = tawny</span><div class="ctitle">Cirrhosis</div><div class="cdef">Advanced, irreversible hepatic fibrosis. Causes: chronic HBV/HCV, alcohol, NASH. Complications: portal hypertension, ascites, esophageal varices, hepatic encephalopathy, HCC.</div><div class="cnote">Dx: LFTs, biopsy; Rx: treat cause; liver transplant (definitive)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">excess bilirubin</span><div class="ctitle">Jaundice (icterus)</div><div class="cdef">Yellow discoloration from elevated bilirubin (>2.5 mg/dL). Pre-hepatic (hemolysis), hepatic (liver failure), post-hepatic (bile duct obstruction → dark urine + pale/clay stools + itching).</div><div class="cnote">Obstructive jaundice: choledocholithiasis, pancreatic cancer</div></div>
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">cholecyst/o + -itis</span><div class="ctitle">Cholecystitis</div><div class="cdef">Gallbladder inflammation, usually from impacted stone in cystic duct. RUQ pain, fever, nausea; Murphy's sign positive.</div><div class="cnote">Rx: cholecystectomy; IV antibiotics if severe</div></div>
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">chol/e + lith/o + -iasis</span><div class="ctitle">Cholelithiasis</div><div class="cdef">Gallstones in the gallbladder. Often asymptomatic (silent stones). Symptomatic: biliary colic — severe RUQ/epigastric pain after fatty meal, may radiate to right shoulder.</div><div class="cnote">4 Fs: Fat, Female, Forty, Fertile (classic risk factors)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">choledoch/o + lith/o</span><div class="ctitle">Choledocholithiasis</div><div class="cdef">Stone in the common bile duct — more serious than cholelithiasis. Obstructive jaundice, dark urine, pale stools, elevated bilirubin. Can lead to cholangitis and pancreatitis.</div><div class="cnote">Dx and Rx: ERCP with sphincterotomy and stone extraction</div></div>
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">cholangi/o + -itis</span><div class="ctitle">Cholangitis</div><div class="cdef">Bile duct inflammation from obstruction + bacterial infection. Charcot's triad: fever + jaundice + RUQ pain. Can progress to Reynolds' pentad + hypotension + altered consciousness (septic shock — emergency).</div><div class="cnote">Rx: ERCP for drainage; antibiotics; surgery if needed</div></div>
+    <div class="ccard"><span class="cwt" style="background:#eaf3de;color:#173404">pancreat/o + -itis</span><div class="ctitle">Pancreatitis</div><div class="cdef">Pancreatic inflammation. Acute: severe epigastric pain radiating to back, elevated amylase + lipase, nausea. Causes: gallstones (#1), alcohol (#2). Chronic: progressive damage → exocrine insufficiency, diabetes.</div><div class="cnote">Tx: NPO, IV fluids, pain control; ERCP if gallstone-related</div></div>
+  </div>
+  <div class="sec-hdr">Hernias</div>
+  <div class="card-grid">
+    <div class="ccard"><span class="cwt" style="background:#fff8e1;color:#412402">inguinal canal</span><div class="ctitle">Inguinal hernia</div><div class="cdef">Most common hernia — bowel/omentum through inguinal canal in the groin. More common in males. Risk factors: heavy lifting, straining, chronic cough. Complications: incarceration, strangulation.</div><div class="cnote">Rx: herniorrhaphy (open or laparoscopic with mesh)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fff8e1;color:#412402">hiatus = opening</span><div class="ctitle">Hiatal hernia</div><div class="cdef">Stomach herniation through esophageal hiatus into thoracic cavity. Sliding type (GEJ slides up, most common) vs paraesophageal (fundus alongside esophagus — strangulation risk). Associated with GERD.</div><div class="cnote">Dx: barium swallow, EGD; Rx: GERD management, fundoplication</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fff8e1;color:#412402">femoral canal</span><div class="ctitle">Femoral hernia</div><div class="cdef">Herniation through the femoral canal, below the inguinal ligament. Less common than inguinal; more common in females. Higher strangulation risk than inguinal hernias.</div><div class="cnote">Rx: surgical repair urgently — higher strangulation risk</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fff8e1;color:#412402">umbilical ring</span><div class="ctitle">Umbilical hernia</div><div class="cdef">Herniation through the umbilical ring. Common in infants (usually closes by age 4-5). In adults: associated with obesity, ascites, pregnancy.</div><div class="cnote">Pediatric: watchful waiting; adult: surgical repair if symptomatic</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fff8e1;color:#412402">trapped but intact</span><div class="ctitle">Incarcerated hernia</div><div class="cdef">Herniated contents are trapped and irreducible — cannot be pushed back. Blood supply is intact. Urgent management needed to prevent progression to strangulation.</div><div class="cnote">⚠ Urgently requires surgical evaluation</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fff8e1;color:#412402">blood supply cut off</span><div class="ctitle">Strangulated hernia</div><div class="cdef">Blood supply to incarcerated tissue is cut off → ischemia → necrosis → gangrene → perforation → sepsis. SURGICAL EMERGENCY. Signs: pain, fever, signs of bowel obstruction, systemic illness.</div><div class="cnote">⚠ Emergency surgery — high mortality if delayed</div></div>
+    <div class="ccard"><span class="cwt" style="background:#fff8e1;color:#412402">herni/o + -rrhaphy</span><div class="ctitle">Herniorrhaphy</div><div class="cdef">Surgical repair of a hernia by suturing and/or mesh reinforcement of the abdominal wall defect. Open (traditional) or laparoscopic. Mesh reduces recurrence rates significantly.</div><div class="cnote">Most common elective abdominal surgery after cholecystectomy</div></div>
+  </div>
+  <div class="sec-hdr">Diagnostic &amp; imaging procedures</div>
+  <div class="card-grid">
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">endo- + -scopy</span><div class="ctitle">Endoscopy / EGD</div><div class="cdef">Visual examination using flexible endoscope. Upper endoscopy (EGD = esophagogastroduodenoscopy): examines esophagus, stomach, and duodenum. Used for: dyspepsia, dysphagia, GERD complications, GI bleeding, biopsy.</div><div class="cnote">-scope = instrument; -scopy = procedure</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">colon/o + -scopy</span><div class="ctitle">Colonoscopy</div><div class="cdef">Visual examination of entire colon using flexible colonoscope inserted through the anus. Gold standard for colorectal cancer screening (every 10 years from age 45) and polyp removal.</div><div class="cnote">Can both diagnose AND treat (polypectomy, biopsy, hemostasis)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">barium + enema</span><div class="ctitle">Barium enema (BE)</div><div class="cdef">Fluoroscopic X-ray of colon using barium contrast administered rectally. Detects: colorectal cancer, diverticulosis, polyps, strictures. Largely replaced by CT colonography and colonoscopy.</div><div class="cnote">Cannot biopsy — diagnostic only</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">barium swallow</span><div class="ctitle">Barium swallow (BaS)</div><div class="cdef">Patient swallows barium; fluoroscopic X-ray images esophagus (and stomach/duodenum if "upper GI series"). Detects: esophageal atresia, strictures, GERD, hiatal hernia, dysphagia evaluation.</div><div class="cnote">First-line imaging for dysphagia evaluation</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">endo- + retro + cholangi/o + pancreat/o</span><div class="ctitle">ERCP</div><div class="cdef">Endoscopic retrograde cholangiopancreatography. Endoscope → duodenum → contrast injected into bile + pancreatic ducts → fluoroscopic imaging. BOTH diagnostic and therapeutic: removes CBD stones, places stents, biopsies.</div><div class="cnote">Preferred over surgery for most biliary/pancreatic duct problems</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">man/o = pressure</span><div class="ctitle">Manometry</div><div class="cdef">Measures pressure inside the GI tract. Esophageal: diagnoses achalasia (failure of LES to relax), dysmotility. Anorectal: evaluates sphincter function. <em>Note: man/o = pressure; not man/u = hand.</em></div><div class="cnote">⚠ man/o (pressure) ≠ man/u (hand)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">cholecyst/o + -graphy</span><div class="ctitle">Cholecystography</div><div class="cdef">Radiographic imaging of the gallbladder using oral contrast. Now largely replaced by abdominal ultrasound (first-line), CT, and HIDA scan.</div><div class="cnote">Ultrasound is now gold-standard for gallbladder</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e8f0fc;color:#042C53">PTC / PTCA</span><div class="ctitle">Percutaneous transhepatic cholangiography</div><div class="cdef">Needle inserted through skin and liver to access bile ducts, then contrast injected. Used when ERCP is not possible. Can also be therapeutic (drain bile, place stent).</div><div class="cnote">Alternative to ERCP when endoscopic access is impossible</div></div>
+  </div>
+  <div class="sec-hdr">Surgical &amp; therapeutic procedures</div>
+  <div class="card-grid">
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">cholecyst/o + -ectomy</span><div class="ctitle">Cholecystectomy</div><div class="cdef">Surgical removal of gallbladder. Most commonly laparoscopic (4 small incisions + camera + trocar). Most common elective abdominal surgery performed. Curative for cholelithiasis and cholecystitis.</div><div class="cnote">Post-op: bile drips continuously into duodenum; most tolerate well</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">col/o + -stomy</span><div class="ctitle">Colostomy</div><div class="cdef">Surgical creation of an opening (stoma) from the colon to the abdominal wall, through which feces exit into an external pouch. Permanent (rectal cancer) or temporary (diverticulitis, trauma). Stoma = Greek for "mouth" or "opening."</div><div class="cnote">Requires stomal care; sigmoid colostomy most common type</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">surgical bowel connection</span><div class="ctitle">Anastomosis</div><div class="cdef">Surgical connection of two hollow tubular structures (bowel ends, vessels) to restore continuity after resection. Types: end-to-end, end-to-side, side-to-side. Used after bowel resection, gastric bypass.</div><div class="cnote">Anastomotic leak = serious post-operative complication</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">bariatric = weight treatment</span><div class="ctitle">Bariatric surgery</div><div class="cdef">Surgical treatment of severe obesity. Types: Roux-en-Y gastric bypass (most effective), sleeve gastrectomy (most common), gastric banding. Produces metabolic/hormonal changes beyond restriction alone.</div><div class="cnote">BMI ≥40, or ≥35 with obesity-related comorbidities</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">laparo/o + -scopy / -tomy</span><div class="ctitle">Laparoscopic surgery</div><div class="cdef">Minimally invasive surgery through small ports. CO₂ insufflation creates pneumoperitoneum. Trocar (pointed port) provides access. Camera (laparoscope) projects to monitor. Less pain, faster recovery, fewer infections than open surgery.</div><div class="cnote">Trocar = pointed instrument to pierce abdominal wall</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">poly/o + -ectomy</span><div class="ctitle">Polypectomy</div><div class="cdef">Surgical removal of a polyp, typically during colonoscopy using wire snare with electrocautery. Removed polyps sent to pathology. Cornerstone of colorectal cancer prevention.</div><div class="cnote">Follow-up colonoscopy timing depends on polyp number/histology</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">hemo- + -rrhoid + -ectomy</span><div class="ctitle">Hemorrhoidectomy</div><div class="cdef">Surgical excision of hemorrhoids. Most effective treatment for large symptomatic hemorrhoids failing conservative management. Most painful GI surgery recovery.</div><div class="cnote">Rubber band ligation first-line for internal hemorrhoids</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">pylor/o + my/o + -tomy</span><div class="ctitle">Pyloromyotomy</div><div class="cdef">Ramstedt procedure — longitudinal incision through the pyloric muscle to relieve hypertrophic pyloric stenosis in infants. Does not remove tissue; simply divides the hypertrophied muscle. Curative. Laparoscopic preferred.</div><div class="cnote">Corrects pyloric stenosis; not to be confused with pyloroplasty</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">para- + -centesis</span><div class="ctitle">Paracentesis</div><div class="cdef">Needle aspiration of peritoneal fluid (ascites). Diagnostic (cell count, culture, cytology, SAAG) or large-volume therapeutic (drains symptomatic ascites in cirrhosis). Ultrasound guided.</div><div class="cnote">Most common cause of ascites: cirrhosis (portal hypertension)</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">odont/o + -ectomy</span><div class="ctitle">Odontectomy</div><div class="cdef">Surgical extraction of an impacted/buried tooth. Most common: impacted third molars (wisdom teeth). Performed by oral surgeon (exodontist) under local or general anesthesia.</div><div class="cnote">Most common oral surgical procedure</div></div>
+    <div class="ccard"><span class="cwt" style="background:#e6f4ea;color:#1b5e20">stomat/o + -plasty</span><div class="ctitle">Stomatoplasty</div><div class="cdef">Surgical repair or reconstruction of the mouth. Used for: cleft palate repair, oral trauma reconstruction, scar contracture release. stomat/o (mouth) + -plasty (surgical reconstruction/reshaping).</div><div class="cnote">-plasty = reshape/reconstruct (vs -rrhaphy = suture repair)</div></div>
+  </div>
+</div>
+
+<!-- A&P VOCAB -->
+<div class="sec" id="tab-ap">
+  <div class="pg">21 A&P terms from the chapter, plus supporting terms from the lecture slides. Organized by anatomical structure and function with full definitions and clinical connections.</div>
+  <div class="sec-hdr">Processes &amp; functions</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+    <thead><tr><th>Term</th><th>Definition &amp; clinical connection</th></tr></thead>
+    <tbody>
+      <tr><td class="mean">Digestion</td><td>Mechanical (mastication, peristalsis) and chemical (enzymes, HCl, bile) breakdown of food into absorbable molecules. Begins in the mouth (salivary amylase) and is complete in the small intestine.</td></tr>
+      <tr><td class="mean">Mastication</td><td>The act of chewing food using teeth and jaw muscles. Increases surface area for enzymatic action. Temporomandibular joint (TMJ) facilitates jaw movement. Disorders: TMJ dysfunction, bruxism. Specialist: oral surgeon.</td></tr>
+      <tr><td class="mean">Deglutition</td><td>Swallowing — three phases: (1) Oral: voluntary propulsion of bolus to pharynx; (2) Pharyngeal: involuntary reflex, epiglottis closes airway; (3) Esophageal: peristaltic waves carry bolus to stomach. Dysphagia = impaired deglutition.</td></tr>
+      <tr><td class="mean">Peristalsis</td><td>Coordinated, wave-like contractions of the GI tract muscularis layer propelling food/chyme forward. Controlled by the enteric nervous system (Auerbach's plexus). Absent = ileus. Reversed/weakened = reflux, GERD. peri- + -stalsis.</td></tr>
+      <tr><td class="mean">Defecation</td><td>Voluntary elimination of feces through the anus. Internal anal sphincter (involuntary) relaxes in response to rectal distension; external sphincter (voluntary) controls timing. Constipation = infrequent/difficult; obstipation = complete inability.</td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Anatomical structures</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+    <thead><tr><th>Term</th><th>Definition &amp; clinical connection</th></tr></thead>
+    <tbody>
+      <tr><td class="mean">Alimentary canal</td><td>The entire GI tube from mouth to anus (~9 meters). Also called: gastrointestinal tract, digestive tract, GI tract. aliment/o + -ary. Four tissue layers throughout: mucosa, submucosa, muscularis, serosa/adventitia.</td></tr>
+      <tr><td class="mean">Oral cavity</td><td>Mouth — entry point of GI system. Contains: lips (labi/o, cheil/o), cheeks (bucc/o), tongue (gloss/o, lingu/o), palate (palat/o), teeth (dent/i, odont/o), gums (gingiv/o), uvula (uvul/o), three salivary gland pairs. or/o, stom/o, stomat/o. ⚠ stom/o ≠ gastr/o.</td></tr>
+      <tr><td class="mean">Esophagus</td><td>Muscular tube ~25 cm in mediastinum. Propels bolus by peristalsis. Lower esophageal sphincter (LES) = cardiac sphincter = gastroesophageal sphincter — prevents reflux. Esophageal atresia = congenital absence. GERD = LES incompetence. esophag/o.</td></tr>
+      <tr><td class="mean">Stomach</td><td>J-shaped muscular organ. Regions: cardia (entry), fundus (dome), body (corpor/o), pylorus (outlet). Rugae (rug/o) = inner mucosal folds allowing expansion. Secretes HCl + pepsinogen + intrinsic factor (for B12 absorption). gastr/o.</td></tr>
+      <tr><td class="mean">Pylorus</td><td>Distal gastric outlet leading to duodenum. Pyloric sphincter regulates rate of gastric emptying. Pyloric stenosis = narrowing → projectile vomiting in infants. Pyloromyotomy = surgical correction. pylor/o.</td></tr>
+      <tr><td class="mean">Small intestine</td><td>~6 meters; primary digestion and absorption. Duodenum (duoden/o) → jejunum (jejun/o) → ileum (ile/o). Plicae circulares + villi + microvilli = ~200 m² surface area. enter/o. ⚠ ileum (intestine) vs ilium (hip bone).</td></tr>
+      <tr><td class="mean">Large intestine</td><td>~1.5 m; absorbs water/electrolytes; forms/stores feces. Segments: cecum (cec/o) → ascending → transverse → descending → sigmoid (sigmoid/o) → rectum (rect/o) → anus (an/o). Haustra = pouch-like sacculations. No villi. col/o, colon/o.</td></tr>
+      <tr><td class="mean">Cecum</td><td>First, pouch-like segment of large intestine in RIF. Ileocecal sphincter (valve) between ileum and cecum — prevents backflow. Vermiform appendix (appendic/o) attaches here. cec/o.</td></tr>
+      <tr><td class="mean">Sigmoid colon</td><td>S-shaped segment connecting descending colon to rectum. Most common site for diverticula and colorectal cancer. Sigmoidoscopy examines this area. sigmoid/o; sigma = Greek letter S.</td></tr>
+      <tr><td class="mean">Rectum</td><td>Last 12-15 cm before anus. Stores formed feces; distension triggers defecation reflex. Rectal cancer classified/treated differently from colon cancer. rect/o; proct/o = rectum + anus.</td></tr>
+      <tr><td class="mean">Anus</td><td>Terminal external opening of GI tract. Two sphincters: internal (smooth, involuntary) + external (skeletal, voluntary). an/o. ⚠ an/o (anus) vs a- (without) vs ana- (apart).</td></tr>
+      <tr><td class="mean">Appendix</td><td>Vermiform ("worm-shaped") blind pouch attached to cecum in RLQ. Contains lymphoid tissue. Appendicitis = inflammation → McBurney's point tenderness → risk of rupture → peritonitis. appendic/o, append/o.</td></tr>
+      <tr><td class="mean">Gallbladder</td><td>Pear-shaped sac on liver's inferior surface. Stores and concentrates bile 5-10×. Released in response to CCK (cholecystokinin). Bile emulsifies fats. Post-cholecystectomy: bile drips continuously — most patients function normally. cholecyst/o.</td></tr>
+      <tr><td class="mean">Liver</td><td>Largest solid organ (~1.5 kg). Functions: bile production, glucose/glycogen metabolism, protein synthesis (albumin, clotting factors), drug/toxin metabolism, vitamin storage (A, D, E, K, B12), erythrocyte breakdown. hepat/o. Right and left lobes.</td></tr>
+      <tr><td class="mean">Pancreas</td><td>Elongated gland behind stomach. Exocrine: acinar cells → amylase, lipase, proteases (trypsin, chymotrypsin) → secreted to duodenum. Also secretes bicarbonate (neutralizes gastric acid). Endocrine: islets → insulin (beta cells) + glucagon (alpha cells). pancreat/o.</td></tr>
+    </tbody>
+  </table>
+  <div class="sec-hdr">Key physiological substances</div>
+  <table class="dtable"><colgroup><col style="width:20%"><col style="width:80%"></colgroup>
+    <thead><tr><th>Term</th><th>Definition &amp; clinical connection</th></tr></thead>
+    <tbody>
+      <tr><td class="mean">Chyme</td><td>Semi-liquid mixture of partially digested food + gastric secretions (HCl, pepsinogen) formed in the stomach. Acidic pH (~2). Exits through pylorus into duodenum where pancreatic bicarbonate neutralizes it.</td></tr>
+      <tr><td class="mean">Bolus</td><td>Rounded mass of chewed food mixed with saliva, ready to swallow. Forms during the oral phase of deglutition. Distinct from chyme (formed in stomach). Passes from oral cavity → pharynx → esophagus.</td></tr>
+      <tr><td class="mean">Bile</td><td>Green-yellow fluid produced by liver. Components: bilirubin (RBC breakdown product) + bile salts + cholesterol. Function: emulsifies dietary fats, making them accessible to lipase. bil/i, chol/e. Stored in gallbladder; released by CCK stimulus.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="sec" id="tab-flashcards">
+  <div class="fc-controls">
+    <select class="fc-sel" id="fc-cat" onchange="initFC()">
+      <option value="all">All categories</option>
+      <option value="prefix">Prefixes</option>
+      <option value="suffix">Suffixes</option>
+      <option value="combining">Combining forms</option>
+      <option value="term">Clinical terms</option>
+      <option value="ap">A&P vocab</option>
+    </select>
+    <button class="btn" onclick="shuffleFC()">Shuffle</button>
+    <span class="fc-prog" id="fc-prog">—</span>
+  </div>
+  <div class="flashcard" id="flashcard" onclick="flipFC()">
+    <span class="fc-badge" id="fc-badge"></span>
+    <div class="fc-front" id="fc-front"></div>
+    <div class="fc-back" id="fc-back"><div class="meaning" id="fc-meaning"></div><div class="example" id="fc-example"></div></div>
+    <div class="fc-hint" id="fc-hint">click to reveal</div>
+  </div>
+  <div class="fc-actions">
+    <button class="btn btn-no" onclick="markFC(false)">✗ Still learning</button>
+    <button class="btn btn-ok" onclick="markFC(true)">✓ Got it</button>
+    <button class="btn" onclick="prevFC()">← Prev</button>
+    <button class="btn" onclick="nextFC()">Next →</button>
+  </div>
+  <div class="fc-score" id="fc-score"></div>
+</div>
+
+<!-- REFERENCE -->
+<div class="sec" id="tab-reference">
+  <div class="ref-bar">
+    <input class="ref-search" type="text" placeholder="Search all terms…" oninput="renderRef()" id="ref-search">
+  </div>
+  <div class="ref-bar" style="margin-top:-2px">
+    <button class="filt active" onclick="setRF('all',this)">All</button>
+    <button class="filt" onclick="setRF('prefix',this)">Prefixes</button>
+    <button class="filt" onclick="setRF('suffix',this)">Suffixes</button>
+    <button class="filt" onclick="setRF('combining',this)">Combining</button>
+    <button class="filt" onclick="setRF('term',this)">Clinical</button>
+    <button class="filt" onclick="setRF('ap',this)">A&P</button>
+  </div>
+  <table class="ref-table">
+    <colgroup><col style="width:24%"><col style="width:13%"><col></colgroup>
+    <thead><tr><th>Term / word part</th><th>Type</th><th>Meaning &amp; notes</th></tr></thead>
+    <tbody id="ref-body"></tbody>
+  </table>
+  <div id="ref-empty" style="display:none;padding:1.5rem;text-align:center;color:var(--color-text-secondary);font-size:14px">No matches found.</div>
+</div>
+
+<!-- QUIZ -->
+<div class="sec" id="tab-quiz">
+  <div id="quiz-wrap">
+    <div class="quiz-q" id="quiz-q"></div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+    <div class="qfb" id="quiz-fb"></div>
+    <button class="btn" id="quiz-next" onclick="nextQ()" style="display:none">Next →</button>
+    <div class="qctr" id="quiz-ctr"></div>
+  </div>
+  <div id="quiz-done" style="display:none">
+    <div class="score-wrap">
+      <div class="score-num" id="quiz-final"></div>
+      <div class="score-lbl">correct answers</div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:1rem;flex-wrap:wrap">
+        <button class="btn" onclick="startQuiz()">Try again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .sg -->
+</div><!-- end .container -->
+
+<script>
+const ROUTES={
+  oral:{label:"Oral cavity",cf:"or/o · stom/o · stomat/o",body:"<strong>Function:</strong> Mastication (chewing) + deglutition (swallowing) + initiation of digestion (salivary amylase).<br><br><strong>Structures &amp; combining forms:</strong><br>• Lips (labi/o, cheil/o) · Cheeks (bucc/o) · Tongue (gloss/o, lingu/o) · Palate (palat/o)<br>• Teeth (dent/i, odont/o) — incisors, cuspids, bicuspids, molars · Gums (gingiv/o) · Uvula (uvul/o)<br>• Salivary glands (sialaden/o): parotid, sublingual, submandibular<br><br><strong>Key disorders:</strong> Periodontal disease (peri- + odont/o), gingivitis, pyorrhea (py/o + -rrhea)<br><br><strong>⚠ Be careful:</strong> stom/o = mouth; gastr/o = stomach — these are different structures."},
+  pharynx:{label:"Pharynx",cf:"pharyng/o",body:"<strong>Function:</strong> Swallowing (deglutition) + air passage (dual-use structure).<br><br><strong>Three regions:</strong> Nasopharynx (nasal cavity level), oropharynx (soft palate to epiglottis), hypopharynx/laryngopharynx (epiglottis to esophagus).<br><br><strong>Key anatomy:</strong> Epiglottis covers airway during swallowing — if impaired → aspiration pneumonia risk. Bolus passes from pharynx into esophagus.<br><br><strong>Key disorders:</strong> Pharyngitis (sore throat), pharyngeal cancer."},
+  esoph:{label:"Esophagus",cf:"esophag/o",body:"<strong>Function:</strong> Propels food from pharynx to stomach via peristalsis. Located in the mediastinal cavity.<br><br><strong>Key structure:</strong> Lower esophageal sphincter (LES) = cardiac sphincter = gastroesophageal sphincter — prevents acid reflux. All three names refer to the same structure.<br><br><strong>Key clinical terms:</strong><br>• GERD (LES incompetence → acid reflux → esophagitis → Barrett esophagus)<br>• Esophageal atresia (a- + -tresia = congenital absence of lumen — neonatal emergency)<br>• Dysphagia (dys- + -phagia = difficulty swallowing)"},
+  stomach:{label:"Stomach",cf:"gastr/o",body:"<strong>Function:</strong> Storage + mechanical churning + chemical digestion (HCl + pepsinogen → pepsin) + intrinsic factor (B12 absorption).<br><br><strong>Four regions:</strong> Cardia (cardi/o — entry from esophagus), fundus (fund/o — dome), body (corpor/o — main body), pylorus (pylor/o — gastric outlet).<br><br><strong>Rugae (rug/o):</strong> Mucosal folds allowing expansion to ~1 liter capacity.<br><strong>Chyme:</strong> Semi-liquid food mixture exiting through pyloric sphincter into duodenum.<br><br><strong>Key disorders:</strong> Gastritis, GERD, peptic ulcer disease (PUD), pyloric stenosis, gastric cancer.<br><em>Gastrectomy</em> = surgical removal of stomach (or part)."},
+  small:{label:"Small intestine",cf:"enter/o",body:"<strong>Function:</strong> Primary site of digestion completion and nutrient absorption (~6 meters).<br><br><strong>Three segments:</strong><br>• Duodenum (duoden/o) — receives chyme + bile (choledoch/o) + pancreatic enzymes; 12 finger-widths long.<br>• Jejunum (jejun/o) — main absorption site; 'empty' (always found empty at autopsy).<br>• Ileum (ile/o) — absorbs B12, bile salts; connects via ileocecal sphincter to large intestine.<br><br><strong>Plicae + villi + microvilli:</strong> Surface area amplification → ~200 m².<br><br><strong>⚠ Classic trap:</strong> ileum (ile/o = intestine) vs ilium (hip bone) — different spelling, different structure."},
+  large:{label:"Large intestine",cf:"col/o · colon/o",body:"<strong>Function:</strong> Water/electrolyte absorption; feces formation and storage (~1.5 meters).<br><br><strong>Segments in order:</strong> Cecum (cec/o) → Ascending colon → Transverse colon → Descending colon → Sigmoid colon (sigmoid/o) → Rectum (rect/o) → Anus (an/o).<br><br><strong>Appendix (appendic/o):</strong> Attaches to cecum; appendicitis → McBurney's point RLQ tenderness → risk of rupture.<br><br><strong>Key disorders:</strong> Appendicitis, diverticulosis/diverticulitis (sigmoid), colorectal cancer, polyps → polypectomy, colonoscopy screening."},
+  rectum:{label:"Rectum & anus",cf:"rect/o · an/o · proct/o",body:"<strong>Rectum (rect/o):</strong> Last 12-15 cm before anus. Stores formed feces; distension triggers defecation reflex. Rectal cancer treated differently from colon cancer.<br><br><strong>Anus (an/o):</strong> External terminal opening. Two sphincters: internal (smooth, involuntary) + external (skeletal, voluntary).<br><br><strong>Proct/o:</strong> Covers BOTH anus AND rectum — used for proctologist, proctoscopy.<br><br><strong>Key disorders:</strong> Hemorrhoids (swollen venous cushions), anal fissure, anal fistula, rectal prolapse.<br><br><strong>⚠ Three-way trap:</strong> an/o (anus) vs a- (prefix: without) vs ana- (prefix: apart) — completely different word parts."},
+};
+
+const TM={prefix:{label:"Prefix",bg:"#fff8e1",c:"#854F0B"},suffix:{label:"Suffix",bg:"#e6f4ea",c:"#1b5e20"},combining:{label:"Combining",bg:"#e8f0fc",c:"#1a5c9c"},term:{label:"Clinical",bg:"#fce8e8",c:"#9c2020"},ap:{label:"A&P",bg:"#f7f7f7",c:"#555555"}};
+
+const DATA=[
+  {term:"a-",type:"prefix",meaning:"without, absence of",extra:"aphagia (without swallowing); esophageal atresia (a- + -tresia = absence of opening)"},
+  {term:"dia-",type:"prefix",meaning:"through, complete, across",extra:"diarrhea (dia- + -rrhea = flowing through); diagnosis"},
+  {term:"dys-",type:"prefix",meaning:"painful, difficult, abnormal",extra:"dyspepsia (difficult digestion), dysphagia (difficulty swallowing)"},
+  {term:"endo-",type:"prefix",meaning:"within, inner",extra:"endoscopy (visual exam within body); endoscope = instrument"},
+  {term:"peri-",type:"prefix",meaning:"around, surrounding",extra:"periodontal disease (around teeth); peristalsis; peritoneum"},
+  {term:"re-",type:"prefix",meaning:"back, again",extra:"reflux (re- + -flux = backward flow) — key in GERD"},
+  {term:"-chezia",type:"suffix",meaning:"defecation, passage of stool",extra:"hematochezia (blood in stool — bright red = lower GI bleed)"},
+  {term:"-ectomy",type:"suffix",meaning:"surgical removal, excision",extra:"cholecystectomy, appendectomy, gastrectomy, polypectomy, odontectomy"},
+  {term:"-emesis",type:"suffix",meaning:"vomiting",extra:"hematemesis (vomiting blood) → upper GI bleed"},
+  {term:"-flux",type:"suffix",meaning:"flow",extra:"reflux (re- + -flux) = backward flow; gastroesophageal reflux disease (GERD)"},
+  {term:"-itis",type:"suffix",meaning:"inflammation",extra:"appendicitis, hepatitis, gastroenteritis, cholecystitis, pancreatitis"},
+  {term:"-pepsia",type:"suffix",meaning:"digestion",extra:"dyspepsia (impaired digestion); eupepsia (normal digestion)"},
+  {term:"-phagia",type:"suffix",meaning:"eating, swallowing",extra:"dysphagia (difficult swallowing); aphagia (without swallowing)"},
+  {term:"-rrhaphy",type:"suffix",meaning:"surgical repair by suturing",extra:"herniorrhaphy (herni/o + -rrhaphy = suture repair of hernia)"},
+  {term:"-rrhea",type:"suffix",meaning:"flow, discharge",extra:"diarrhea (flowing through); pyorrhea (pus discharge from gums)"},
+  {term:"-scopy",type:"suffix",meaning:"visual examination process",extra:"colonoscopy, endoscopy — the PROCEDURE; -scope = the INSTRUMENT"},
+  {term:"-stalsis",type:"suffix",meaning:"muscular contraction, movement",extra:"peristalsis (peri- + -stalsis = wave contractions propelling food); absent = ileus"},
+  {term:"-stomy",type:"suffix",meaning:"surgical creation of an opening",extra:"colostomy (col/o + -stomy = opening of colon to abdominal wall)"},
+  {term:"-tresia",type:"suffix",meaning:"opening (with a- = absence)",extra:"esophageal atresia = congenital absence of esophageal lumen — neonatal emergency"},
+  {term:"or/o, stom/o, stomat/o",type:"combining",meaning:"mouth, oral cavity",extra:"oral, stomatitis, stomatoplasty. ⚠ stom/o ≠ gastr/o (stomach)"},
+  {term:"labi/o, cheil/o",type:"combining",meaning:"lips",extra:"labial, cheilitis (lip inflammation)"},
+  {term:"bucc/o",type:"combining",meaning:"cheek",extra:"buccal (pertaining to cheek); buccal drug absorption"},
+  {term:"gloss/o, lingu/o",type:"combining",meaning:"tongue",extra:"glossitis, sublingual (under tongue)"},
+  {term:"palat/o",type:"combining",meaning:"palate (roof of mouth)",extra:"palatoplasty (cleft palate repair)"},
+  {term:"dent/i, odont/o",type:"combining",meaning:"tooth, teeth",extra:"dental, odontectomy, periodontal (peri- + odont/o = around the teeth)"},
+  {term:"gingiv/o",type:"combining",meaning:"gums (gingiva)",extra:"gingivitis (earliest stage of periodontal disease)"},
+  {term:"uvul/o",type:"combining",meaning:"uvula",extra:"uvulitis; uvula = 'little grape' (Latin)"},
+  {term:"sial/o, sialaden/o",type:"combining",meaning:"saliva, salivary gland",extra:"sialadenitis, sialolithiasis (salivary stones). Three pairs: parotid, sublingual, submandibular"},
+  {term:"pharyng/o",type:"combining",meaning:"pharynx (throat)",extra:"pharyngitis; three regions: nasopharynx, oropharynx, hypopharynx"},
+  {term:"esophag/o",type:"combining",meaning:"esophagus",extra:"esophageal atresia, esophagitis; LES = cardiac sphincter = gastroesophageal sphincter"},
+  {term:"gastr/o",type:"combining",meaning:"stomach",extra:"gastritis, gastroenteritis, GERD, gastrectomy — most used GI root"},
+  {term:"pylor/o",type:"combining",meaning:"pylorus (gastric outlet)",extra:"pyloric stenosis (narrowing), pyloromyotomy (surgical relief)"},
+  {term:"enter/o",type:"combining",meaning:"small intestine",extra:"gastroenteritis, gastroenterology; parenteral = IV nutrition bypassing the intestine"},
+  {term:"duoden/o",type:"combining",meaning:"duodenum",extra:"duodenal ulcer; receives bile + pancreatic enzymes"},
+  {term:"jejun/o",type:"combining",meaning:"jejunum (2nd small intestine)",extra:"jejunostomy (feeding tube); primary absorption site"},
+  {term:"ile/o",type:"combining",meaning:"ileum (terminal small intestine)",extra:"ileostomy; ileocecal sphincter. ⚠ ileum (intestine) vs ilium (hip bone)"},
+  {term:"col/o, colon/o",type:"combining",meaning:"colon, large intestine",extra:"colostomy, colonoscopy, colitis, colorectal cancer"},
+  {term:"cec/o",type:"combining",meaning:"cecum",extra:"ileocecal sphincter; appendix attaches here"},
+  {term:"append/o, appendic/o",type:"combining",meaning:"appendix",extra:"appendicitis, appendectomy; McBurney's point in RLQ"},
+  {term:"sigmoid/o",type:"combining",meaning:"sigmoid colon",extra:"sigmoidoscopy; S-shaped; most common site for diverticula"},
+  {term:"rect/o",type:"combining",meaning:"rectum",extra:"rectal exam, rectocele; stores feces; proct/o = rectum + anus"},
+  {term:"an/o",type:"combining",meaning:"anus",extra:"anal fissure. ⚠ an/o (anus) ≠ a- (without) ≠ ana- (apart)"},
+  {term:"proct/o",type:"combining",meaning:"anus AND rectum (combined)",extra:"proctologist, proctoscopy — covers BOTH structures"},
+  {term:"hepat/o",type:"combining",meaning:"liver",extra:"hepatitis A/B/C, hepatomegaly, hepatic duct, HCC"},
+  {term:"cholecyst/o",type:"combining",meaning:"gallbladder",extra:"cholecystectomy, cholecystitis; CCK triggers bile release"},
+  {term:"choledoch/o",type:"combining",meaning:"common bile duct",extra:"choledocholithiasis (stone in CBD); ERCP diagnoses and treats"},
+  {term:"bil/i, chol/e",type:"combining",meaning:"bile, gall",extra:"bile duct, cholelithiasis (gallstones), cholangitis"},
+  {term:"pancreat/o",type:"combining",meaning:"pancreas",extra:"pancreatitis, pancreatectomy; ERCP images pancreatic duct"},
+  {term:"hemat/o",type:"combining",meaning:"blood",extra:"hematemesis (blood vomit), hematochezia (blood in stool), hemoccult test"},
+  {term:"herni/o",type:"combining",meaning:"hernia, rupture",extra:"herniorrhaphy (suture repair); inguinal hernia = most common type"},
+  {term:"aliment/o",type:"combining",meaning:"nourishment, food",extra:"alimentary canal = entire GI tract from mouth to anus"},
+  {term:"py/o",type:"combining",meaning:"pus",extra:"pyorrhea (pus discharge from gums in severe periodontitis)"},
+  {term:"Anastomosis",type:"term",meaning:"Surgical connection of two hollow tubular structures (bowel ends) to restore continuity after resection.",extra:"Used after bowel resection, gastric bypass; anastomotic leak = serious complication"},
+  {term:"Appendicitis",type:"term",meaning:"Inflammation of the appendix. RLQ pain (McBurney's point), nausea, fever. Rupture → peritonitis.",extra:"appendic/o + -itis; Rx: appendectomy"},
+  {term:"Barium enema (BE)",type:"term",meaning:"Fluoroscopic X-ray of colon using rectally administered barium contrast. Detects cancer, polyps, diverticulosis.",extra:"Largely replaced by CT colonography and colonoscopy"},
+  {term:"Barium swallow (BaS)",type:"term",meaning:"Fluoroscopic X-ray of esophagus/stomach with swallowed barium. Detects GERD, strictures, hiatal hernia, atresia.",extra:"First-line imaging for dysphagia evaluation"},
+  {term:"Bariatric surgery",type:"term",meaning:"Surgical treatment of severe obesity: RYGB, sleeve gastrectomy, banding. Restriction + malabsorption + hormonal changes.",extra:"BMI ≥40 or ≥35 with comorbidities"},
+  {term:"Cholangitis",type:"term",meaning:"Bile duct inflammation from obstruction + bacteria. Charcot's triad: fever + jaundice + RUQ pain. Can → septic shock.",extra:"cholangi/o + -itis; Rx: ERCP drainage + antibiotics"},
+  {term:"Cholecystectomy",type:"term",meaning:"Surgical removal of gallbladder. Most commonly laparoscopic. Curative for cholelithiasis and cholecystitis.",extra:"cholecyst/o + -ectomy; most common elective abdominal surgery"},
+  {term:"Cholecystitis",type:"term",meaning:"Gallbladder inflammation from impacted stone. RUQ pain, Murphy's sign positive, fever, nausea.",extra:"cholecyst/o + -itis; Rx: cholecystectomy"},
+  {term:"Choledocholithiasis",type:"term",meaning:"Stone in the common bile duct → obstructive jaundice, dark urine, pale stools.",extra:"choledoch/o + lith/o + -iasis; Rx: ERCP with sphincterotomy"},
+  {term:"Cholelithiasis",type:"term",meaning:"Gallstones in the gallbladder. Often asymptomatic. Symptomatic: biliary colic after fatty meals.",extra:"chol/e + lith/o + -iasis; 4 Fs: Fat, Female, Forty, Fertile"},
+  {term:"Cholecystography",type:"term",meaning:"X-ray imaging of gallbladder using oral contrast. Now largely replaced by ultrasound.",extra:"cholecyst/o + -graphy"},
+  {term:"Cirrhosis",type:"term",meaning:"Advanced, irreversible hepatic fibrosis. Causes: chronic HBV/HCV, alcohol, NASH. Complications: portal hypertension, ascites, varices, encephalopathy.",extra:"Greek kirrhos (tawny); end-stage liver disease"},
+  {term:"Colostomy",type:"term",meaning:"Surgical opening of colon to abdominal wall surface (stoma) for fecal diversion. Permanent or temporary.",extra:"col/o + -stomy; stoma = opening"},
+  {term:"Colonoscopy",type:"term",meaning:"Visual exam of entire colon via flexible scope. Gold standard for CRC screening and polyp removal.",extra:"colon/o + -scopy; every 10 years from age 45"},
+  {term:"Diarrhea",type:"term",meaning:"Loose, watery, frequent stools (>3/day). Causes: viral, bacterial, parasitic, IBD, IBS, medications.",extra:"dia- + -rrhea = flowing through"},
+  {term:"Diverticulosis",type:"term",meaning:"Multiple diverticula in colon (usually sigmoid). Usually asymptomatic. Diverticulitis = inflamed pouches.",extra:"diverticulitis = LLQ pain, fever, elevated WBC"},
+  {term:"Dyspepsia",type:"term",meaning:"Impaired digestion — epigastric discomfort, bloating, early satiety, nausea. 'Indigestion.'",extra:"dys- + -pepsia"},
+  {term:"Dysphagia",type:"term",meaning:"Difficulty swallowing. Oropharyngeal or esophageal. Aspiration risk.",extra:"dys- + -phagia; Dx: barium swallow or EGD"},
+  {term:"Endoscopy / EGD",type:"term",meaning:"Visual exam inside body cavity using flexible endoscope. Upper endoscopy: esophagus, stomach, duodenum.",extra:"endo- + -scopy; -scope = instrument; -scopy = procedure"},
+  {term:"ERCP",type:"term",meaning:"Endoscopic retrograde cholangiopancreatography — images and treats bile ducts and pancreatic duct.",extra:"Removes CBD stones, places stents, biopsies — both diagnostic and therapeutic"},
+  {term:"Esophageal atresia",type:"term",meaning:"Congenital absence of esophageal lumen. Neonatal emergency. Often with tracheoesophageal fistula.",extra:"esophag/o + a- + -tresia; urgent surgical repair required"},
+  {term:"Gastroenteritis",type:"term",meaning:"Inflammation of stomach and small intestine. Most common: norovirus. Nausea, vomiting, diarrhea.",extra:"gastr/o + enter/o + -itis; dehydration risk"},
+  {term:"GERD",type:"term",meaning:"Gastroesophageal reflux disease — chronic acid reflux from incompetent LES. Heartburn, regurgitation. Barrett esophagus complication.",extra:"gastr/o + esophag/o + re- + -flux; Rx: PPIs, lifestyle, surgery"},
+  {term:"Hematemesis",type:"term",meaning:"Vomiting of blood — upper GI bleed. Fresh red = active; coffee-ground = older.",extra:"hemat/o + -emesis; Dx: urgent EGD"},
+  {term:"Hematochezia",type:"term",meaning:"Bright red blood per rectum — lower GI bleed.",extra:"hemat/o + -chezia; Dx: colonoscopy"},
+  {term:"Hemoccult test",type:"term",meaning:"Fecal occult blood test — detects hidden blood in stool. CRC screening.",extra:"hemat/o + occult; positive → colonoscopy"},
+  {term:"Hemorrhoid",type:"term",meaning:"Swollen venous cushions in rectum/anus. Internal or external. Bleeding, prolapse, pain.",extra:"Conservative: fiber, sitz baths; rubber band ligation; hemorrhoidectomy"},
+  {term:"Hemorrhoidectomy",type:"term",meaning:"Surgical excision of hemorrhoids. Most effective but most painful treatment.",extra:"hemo- + -rrhoid + -ectomy"},
+  {term:"Hepatitis",type:"term",meaning:"Liver inflammation. Viral: A (fecal-oral, acute), B (blood/sexual, chronic possible), C (blood, mostly chronic). Also alcoholic, autoimmune.",extra:"hepat/o + -itis; elevated ALT, AST"},
+  {term:"Herniorrhaphy",type:"term",meaning:"Surgical repair of a hernia by suturing and/or mesh reinforcement of abdominal wall defect.",extra:"herni/o + -rrhaphy; most common: inguinal herniorrhaphy"},
+  {term:"Ileus",type:"term",meaning:"Failure of intestinal contents to progress. Paralytic (absent peristalsis) or mechanical (physical blockage).",extra:"Dx: AXR (air-fluid levels); Rx: NGT decompression"},
+  {term:"Inguinal hernia",type:"term",meaning:"Most common hernia — bowel/omentum through inguinal canal. More common in males. Risks: incarceration, strangulation.",extra:"Rx: herniorrhaphy (open or laparoscopic with mesh)"},
+  {term:"Jaundice",type:"term",meaning:"Yellow discoloration from elevated bilirubin (>2.5 mg/dL). Pre-hepatic, hepatic, or post-hepatic types.",extra:"Obstructive: dark urine + pale stools from bile duct blockage"},
+  {term:"Laparoscopy",type:"term",meaning:"Minimally invasive surgery through small ports. CO₂ insufflation + camera + trocar instruments.",extra:"Trocar = pointed instrument; used for cholecystectomy, appendectomy, hernia"},
+  {term:"Melena",type:"term",meaning:"Black, tarry, foul-smelling stools from digested blood — upper GI bleed.",extra:"Greek melas (black); Dx: EGD to locate source"},
+  {term:"Odontectomy",type:"term",meaning:"Surgical extraction of an impacted/buried tooth.",extra:"odont/o + -ectomy; most common: impacted wisdom teeth"},
+  {term:"Pancreatitis",type:"term",meaning:"Pancreatic inflammation. Acute: severe epigastric pain radiating to back, elevated amylase + lipase. Causes: gallstones, alcohol.",extra:"pancreat/o + -itis; Rx: NPO, IV fluids, pain control"},
+  {term:"Paracentesis",type:"term",meaning:"Needle aspiration of peritoneal fluid (ascites). Diagnostic or large-volume therapeutic.",extra:"para- + -centesis; most common cause of ascites: cirrhosis"},
+  {term:"Periodontal disease",type:"term",meaning:"Disease of tooth-supporting structures: gingivitis → periodontitis. Bacterial plaque/calculus. Pyorrhea = pus stage.",extra:"peri- + odont/o + -al; specialist: periodontist"},
+  {term:"Polyp",type:"term",meaning:"Abnormal growth projecting from mucous membrane. Colonic adenomatous polyps are precancerous.",extra:"Removed by polypectomy during colonoscopy; prevents CRC"},
+  {term:"Polypectomy",type:"term",meaning:"Surgical removal of a polyp during colonoscopy using electrocautery snare.",extra:"poly/o + -ectomy; cornerstone of CRC prevention"},
+  {term:"Pyloric stenosis",type:"term",meaning:"Narrowing of the pylorus. Infantile: projectile, non-bilious vomiting at 2-6 weeks. Palpable 'olive.'",extra:"pylor/o + stenosis; Dx: ultrasound; Rx: pyloromyotomy"},
+  {term:"Pyloromyotomy",type:"term",meaning:"Ramstedt procedure — incision of pyloric muscle to relieve pyloric stenosis. Curative.",extra:"pylor/o + my/o + -tomy; laparoscopic preferred"},
+  {term:"Pyorrhea",type:"term",meaning:"Pus discharge from gums — severe periodontitis with suppuration.",extra:"py/o + -rrhea = pus flow"},
+  {term:"Stomatoplasty",type:"term",meaning:"Surgical repair/reconstruction of the mouth.",extra:"stomat/o + -plasty; cleft palate repair, oral trauma"},
+  {term:"Alimentary canal",type:"ap",meaning:"The entire GI tube from mouth to anus (~9 meters). Also: GI tract, digestive tract.",extra:"aliment/o + -ary; four tissue layers throughout"},
+  {term:"Anus",type:"ap",meaning:"Terminal external opening of GI tract. Two sphincters: internal (involuntary) and external (voluntary).",extra:"an/o; proct/o = anus + rectum combined"},
+  {term:"Appendix",type:"ap",meaning:"Vermiform blind pouch attached to cecum. Appendicitis = inflammation → risk of rupture → peritonitis.",extra:"appendic/o; McBurney's point = RLQ location"},
+  {term:"Bolus",type:"ap",meaning:"Rounded mass of chewed food mixed with saliva, ready to swallow.",extra:"Distinct from chyme (formed in stomach)"},
+  {term:"Cecum",type:"ap",meaning:"First, pouch-like segment of large intestine. Ileocecal sphincter and appendix attach here.",extra:"cec/o; cecal volvulus = life-threatening twist"},
+  {term:"Chyme",type:"ap",meaning:"Semi-liquid mixture of partially digested food + gastric secretions. Acidic; exits through pylorus.",extra:"Neutralized by pancreatic bicarbonate in duodenum"},
+  {term:"Defecation",type:"ap",meaning:"Voluntary elimination of feces through the anus.",extra:"Constipation = infrequent/difficult; obstipation = complete inability"},
+  {term:"Deglutition",type:"ap",meaning:"The act of swallowing. Three phases: oral (voluntary), pharyngeal (reflex), esophageal (peristaltic).",extra:"Dysphagia = impaired deglutition; aspiration risk if pharyngeal phase impaired"},
+  {term:"Digestion",type:"ap",meaning:"Mechanical and chemical breakdown of food. Begins in mouth, complete in small intestine.",extra:"Mechanical: mastication, peristalsis; Chemical: enzymes, HCl, bile"},
+  {term:"Esophagus",type:"ap",meaning:"Muscular tube ~25 cm in mediastinum. Propels food by peristalsis. LES prevents acid reflux.",extra:"esophag/o; LES = cardiac sphincter = gastroesophageal sphincter"},
+  {term:"Gallbladder",type:"ap",meaning:"Pear-shaped sac storing and concentrating bile. Releases bile via CCK stimulus when fat enters duodenum.",extra:"cholecyst/o; absent after cholecystectomy — bile drips continuously"},
+  {term:"Large intestine",type:"ap",meaning:"~1.5 m; absorbs water/electrolytes; forms/stores feces. Segments: cecum → ascending → transverse → descending → sigmoid → rectum.",extra:"col/o, colon/o; haustra = sacculations; no villi"},
+  {term:"Liver",type:"ap",meaning:"Largest solid organ. Functions: bile production, glucose metabolism, protein synthesis, detoxification, clotting factors.",extra:"hepat/o; receives portal blood from GI + hepatic artery"},
+  {term:"Mastication",type:"ap",meaning:"The act of chewing. Uses teeth and jaw muscles to mechanically break down food.",extra:"TMJ facilitates jaw movement; TMJ dysfunction is a common disorder"},
+  {term:"Oral cavity",type:"ap",meaning:"Mouth — entry point of GI system. Contains lips, cheeks, tongue, palate, teeth, gums, salivary glands.",extra:"or/o, stom/o, stomat/o; ⚠ stom/o ≠ gastr/o"},
+  {term:"Pancreas",type:"ap",meaning:"Elongated gland. Exocrine: digestive enzymes to duodenum. Endocrine: insulin/glucagon to blood.",extra:"pancreat/o; pancreatitis → elevated amylase + lipase"},
+  {term:"Peristalsis",type:"ap",meaning:"Wave-like muscular contractions propelling food through GI tract. Absent = ileus.",extra:"peri- + -stalsis; coordinated by enteric nervous system"},
+  {term:"Pylorus",type:"ap",meaning:"Distal gastric outlet leading to duodenum. Pyloric sphincter regulates gastric emptying.",extra:"pylor/o; pyloric stenosis = narrowing; pyloromyotomy = correction"},
+  {term:"Rectum",type:"ap",meaning:"Last 12-15 cm before anus. Stores formed feces; distension triggers defecation reflex.",extra:"rect/o; rectal cancer treated differently from colon cancer"},
+  {term:"Sigmoid colon",type:"ap",meaning:"S-shaped colon segment. Most common site for diverticula and colorectal cancer.",extra:"sigmoid/o; examined by sigmoidoscopy"},
+  {term:"Small intestine",type:"ap",meaning:"~6 meters; primary digestion and absorption. Duodenum → jejunum → ileum. Villi maximize surface area.",extra:"enter/o; ⚠ ileum (intestine) vs ilium (hip bone)"},
+  {term:"Stomach",type:"ap",meaning:"J-shaped muscular organ. Stores + churns + chemically digests food. Regions: cardia, fundus, body, pylorus.",extra:"gastr/o; rugae allow expansion; produces HCl + intrinsic factor"},
+];
+
+let fcCards=[],fcIdx=0,fcFlipped=false,fcGot=new Set(),fcNope=new Set();
+let quizQs=[],quizIdx=0,quizScore=0,quizAnswered=false;
+let rfType="all";
+
+function showTab(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='flashcards'&&fcCards.length===0)initFC();
+  if(id==='reference')renderRef();
+  if(id==='quiz')startQuiz();
+}
+
+function showRoute(key){
+  const r=ROUTES[key];
+  const d=document.getElementById('route-detail');
+  d.classList.add('show');
+  d.innerHTML='<div class="rd-title"><span class="rd-cf">'+r.cf+'</span>'+r.label+'</div><div class="rd-body">'+r.body+'</div>';
+}
+
+function initFC(){
+  const cat=document.getElementById('fc-cat').value;
+  fcCards=cat==='all'?[...DATA]:DATA.filter(d=>d.type===cat);
+  fcCards.sort(()=>Math.random()-0.5);
+  fcIdx=0;fcFlipped=false;fcGot=new Set();fcNope=new Set();showCard();
+}
+function showCard(){
+  if(!fcCards.length)return;
+  const c=fcCards[fcIdx],m=TM[c.type];
+  const b=document.getElementById('fc-badge');
+  b.textContent=m.label;b.style.background=m.bg;b.style.color=m.c;
+  document.getElementById('fc-front').textContent=c.term;
+  document.getElementById('fc-meaning').textContent=c.meaning;
+  document.getElementById('fc-example').textContent=c.extra?'Note: '+c.extra:'';
+  document.getElementById('fc-front').style.display='block';
+  document.getElementById('fc-back').style.display='none';
+  document.getElementById('fc-hint').style.display='block';
+  fcFlipped=false;
+  document.getElementById('fc-prog').textContent='Card '+(fcIdx+1)+' of '+fcCards.length;
+  updScore();
+}
+function flipFC(){if(fcFlipped)return;fcFlipped=true;document.getElementById('fc-front').style.display='none';document.getElementById('fc-back').style.display='block';document.getElementById('fc-hint').style.display='none';}
+function markFC(ok){if(ok)fcGot.add(fcIdx);else fcNope.add(fcIdx);nextFC();}
+function nextFC(){fcIdx=(fcIdx+1)%fcCards.length;showCard();}
+function prevFC(){fcIdx=(fcIdx-1+fcCards.length)%fcCards.length;showCard();}
+function shuffleFC(){fcCards.sort(()=>Math.random()-0.5);fcIdx=0;showCard();}
+function updScore(){document.getElementById('fc-score').innerHTML='<span style="color:#1b5e20">✓ '+fcGot.size+' got it</span> &nbsp; <span style="color:#9c2020">✗ '+fcNope.size+' still learning</span> &nbsp; <span style="color:#888">'+(fcCards.length-fcGot.size-fcNope.size)+' unseen</span>';}
+
+function renderRef(){
+  const q=(document.getElementById('ref-search').value||'').toLowerCase();
+  const rows=DATA.filter(d=>{
+    if(rfType!=='all'&&d.type!==rfType)return false;
+    if(q)return[d.term,d.meaning,d.extra||''].join(' ').toLowerCase().includes(q);
+    return true;
+  });
+  const m_=t=>TM[t];
+  document.getElementById('ref-body').innerHTML=rows.map(d=>{
+    const m=m_(d.type);
+    return'<tr><td style="font-weight:600;color:var(--color-text-primary);font-size:13px">'+d.term+'</td><td><span class="tpill" style="background:'+m.bg+';color:'+m.c+'">'+m.label+'</span></td><td style="color:var(--color-text-secondary);font-size:13px">'+d.meaning+(d.extra?' <span style="color:var(--color-text-tertiary);font-size:11px;">— '+d.extra+'</span>':'')+'</td></tr>';
+  }).join('');
+  document.getElementById('ref-empty').style.display=rows.length?'none':'block';
+}
+function setRF(f,btn){rfType=f;document.querySelectorAll('.filt').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderRef();}
+
+function shuffle(a){return[...a].sort(()=>Math.random()-0.5);}
+function startQuiz(){
+  document.getElementById('quiz-wrap').style.display='block';
+  document.getElementById('quiz-done').style.display='none';
+  quizQs=shuffle(DATA).slice(0,15);quizIdx=0;quizScore=0;quizAnswered=false;showQ();
+}
+function showQ(){
+  if(quizIdx>=quizQs.length){endQuiz();return;}
+  const q=quizQs[quizIdx];
+  document.getElementById('quiz-q').textContent='What does "'+q.term+'" mean?';
+  document.getElementById('quiz-fb').textContent='';
+  document.getElementById('quiz-next').style.display='none';
+  document.getElementById('quiz-ctr').textContent='Question '+(quizIdx+1)+' of '+quizQs.length;
+  const wrong=shuffle(DATA.filter(d=>d.term!==q.term)).slice(0,3).map(d=>d.meaning);
+  const opts=shuffle([q.meaning,...wrong]);
+  document.getElementById('quiz-opts').innerHTML=opts.map(function(o){return'<button class="qopt" onclick="checkA(this,\''+o.replace(/'/g,"\\'").replace(/\\/g,'\\\\')+'\')">'+ o+'</button>';}).join('');
+  quizAnswered=false;
+  document.getElementById('quiz-opts')._correct=q.meaning;
+}
+function checkA(btn,chosen){
+  if(quizAnswered)return;quizAnswered=true;
+  const correct=document.getElementById('quiz-opts')._correct;
+  document.querySelectorAll('.qopt').forEach(function(o){o.disabled=true;if(o.textContent.trim()===correct.trim())o.classList.add('correct');});
+  const fb=document.getElementById('quiz-fb');
+  if(chosen.trim()===correct.trim()){quizScore++;fb.textContent='✓ Correct!';fb.style.color='#1b5e20';}
+  else{btn.classList.add('wrong');fb.textContent='✗ Correct: '+correct;fb.style.color='#9c2020';}
+  document.getElementById('quiz-next').style.display='inline-block';
+}
+function nextQ(){quizIdx++;showQ();}
+function endQuiz(){document.getElementById('quiz-wrap').style.display='none';document.getElementById('quiz-done').style.display='block';document.getElementById('quiz-final').textContent=quizScore+' / '+quizQs.length;}
+window.onload=function(){document.getElementById('quiz-wrap').style.display='block';}
+</script>
+</body>
+</html>
